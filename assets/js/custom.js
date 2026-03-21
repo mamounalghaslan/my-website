@@ -1,59 +1,33 @@
 !function($) {
     "use strict";
 
-    var KerriApp = function() {};
+    function initPreloader() {
+        $("#status").fadeOut();
+        $("#preloader").delay(350).fadeOut("slow");
+        $("body").delay(350).css({ overflow: "visible" });
+    }
 
-    KerriApp.prototype.initPreLoader = function() {
-        $('#status').fadeOut();
-        $('#preloader').delay(350).fadeOut('slow');
-        $('body').delay(350).css({ 'overflow': 'visible' });
-    },
-
-    KerriApp.prototype.initStickyMenu = function() {
-        var navbar = document.querySelector('nav');
+    function initStickyNav() {
+        var nav = document.querySelector("nav");
         window.onscroll = function() {
-            if (window.pageYOffset > 200) {
-                navbar.classList.add('stickyadd');
-            } else {
-                navbar.classList.remove('stickyadd');
-            }
+            nav.classList.toggle("stickyadd", window.pageYOffset > 200);
         };
-        var navLinks = navbar.querySelectorAll("ul li a");
-        [].forEach.call(navLinks, function(div) {
-            div.addEventListener('click', function() {
+        nav.querySelectorAll("ul li a").forEach(function(link) {
+            link.addEventListener("click", function() {
                 var toggler = document.querySelector(".navbar-toggler");
                 if (toggler) toggler.click();
             });
         });
-    },
+    }
 
-    KerriApp.prototype.initScrollspy = function() {
+    function initScrollspy() {
         new bootstrap.ScrollSpy(document.body, {
-            target: '#main_nav',
+            target: "#main_nav",
             offset: 70
         });
-    },
+    }
 
-    KerriApp.prototype.initColorSwitcher = function() {
-        $('.pattern a').on('click', function(e) {
-            e.preventDefault();
-            $('.pattern a').removeClass('active');
-            $(this).addClass('active');
-            $('.data_color').attr('data-color', $(this).attr('data-color'));
-        });
-    },
-
-    KerriApp.prototype.init = function() {
-        this.initPreLoader();
-        this.initStickyMenu();
-        this.initScrollspy();
-        this.initColorSwitcher();
-    },
-
-    $.KerriApp = new KerriApp, $.KerriApp.Constructor = KerriApp;
-}(window.jQuery),
-
-function($) {
-    "use strict";
-    $.KerriApp.init();
+    initPreloader();
+    initStickyNav();
+    initScrollspy();
 }(window.jQuery);

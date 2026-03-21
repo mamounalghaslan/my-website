@@ -10,8 +10,11 @@
   --bs-gray-700: #495057;
   --bs-gray-800: #343a40;
   --bs-gray-900: #11161a;
-  --bs-primary: #0d6efd;
-  --bs-primary-rgb: 13, 110, 253;
+  --bs-primary: #0a66c2;
+  --bs-primary-rgb: 10, 102, 194;
+  --bs-primary-text-emphasis: rgb(10, 102, 194);
+  --bs-primary-border-subtle: #0a66c2;
+  --bs-primary-bg-subtle: #0a66c2;
   --bs-secondary: #6c757d;
   --bs-secondary-rgb: 108, 117, 125;
   --bs-light: #090a0c;
@@ -20,79 +23,21 @@
   --bs-dark-rgb: 17, 22, 26;
   --bs-white: #fff;
   --bs-white-rgb: 255, 255, 255;
-  --bs-primary-text-emphasis: #0267fb;
   --bs-secondary-text-emphasis: #666f76;
   --bs-light-text-emphasis: #495057;
   --bs-dark-text-emphasis: #495057;
-  --bs-primary-bg-subtle: rgba(13, 110, 253, 0.15);
   --bs-secondary-bg-subtle: rgba(108, 117, 125, 0.15);
   --bs-light-bg-subtle: #fcfcfd;
   --bs-dark-bg-subtle: #ced4da;
-  --bs-primary-border-subtle: rgba(13, 110, 253, 0.2);
   --bs-secondary-border-subtle: rgba(108, 117, 125, 0.2);
   --bs-light-border-subtle: #f3f3f3;
   --bs-dark-border-subtle: #949494;
-  --bs--border-color: #f3f3f3;
-  --bs--body-color: #11161a;
-  --bs--body-color-rgb: 17, 22, 26;
-  --bs--body-bg: #f8f9fa;
-  --bs--body-bg-rgb: 248, 249, 250;
-  --bs--body-secondary-color: rgba(17, 22, 26, 0.75);
-  --bs--body-emphasis-color: #000;
   --bs-font-sans-serif: Nunito, sans-serif;
   --bs-body-bg: #000;
   --bs-border-color: #6c757d33;
   --bs-border-color-translucent: #292e2e;
   --bs-heading-color: #dee2e6;
   --bs-box-shadow: #111313;
-}
-
-[data-color=red] {
-  --bs-primary: #0a66c2;
-  --bs-primary-text-emphasis: rgb(10, 102, 194);
-  --bs-primary-border-subtle: #0a66c2;
-  --bs-primary-rgb: 10, 102, 194;
-  --bs-primary-bg-subtle: #0a66c2;
-}
-
-[data-color=sky] {
-  --bs-primary: #37b8df;
-  --bs-primary-text-emphasis: rgb(39, 168, 212);
-  --bs-primary-border-subtle: #37b8df;
-  --bs-primary-rgb: 55, 184, 223;
-  --bs-primary-bg-subtle: #37b8df;
-}
-
-[data-color=green] {
-  --bs-primary: #31b164;
-  --bs-primary-text-emphasis: rgb(40, 139, 40);
-  --bs-primary-border-subtle: #31b164;
-  --bs-primary-rgb: 26, 149, 26;
-  --bs-primary-bg-subtle: #31b164;
-}
-
-[data-color=blue] {
-  --bs-primary: #5d69f6;
-  --bs-primary-text-emphasis: rgb(62, 75, 219);
-  --bs-primary-border: #5d69f6;
-  --bs-primary-rgb: 93, 105, 246;
-  --bs-primary-bg-subtle: #5d69f6;
-}
-
-[data-color=skyblue] {
-  --bs-primary: #87ceeb;
-  --bs-primary-text-emphasis: rgb(114, 203, 238);
-  --bs-primary-border-subtle: #87ceeb;
-  --bs-primary-rgb: 151, 221, 246;
-  --bs-primary-bg-subtle: #87ceeb;
-}
-
-[data-color=yellow] {
-  --bs-primary: #f2b31a;
-  --bs-primary-text-emphasis: rgb(252, 181, 15);
-  --bs-primary-border-subtle: #f2b31a;
-  --bs-primary-rgb: 245, 179, 26;
-  --bs-primary-bg-subtle: #f2b31a;
 }
 
 html, body {
@@ -192,61 +137,17 @@ p {
   border-bottom: 5px solid rgba(255, 255, 255, 0.2);
   border-left: 5px solid #fff;
   transform: translateZ(0);
-  animation: load8 1.1s infinite linear;
+  animation: spin 1.1s infinite linear;
 }
 .spinner, .spinner:after {
   border-radius: 50%;
   width: 40px;
   height: 40px;
 }
-@keyframes load8 {
+@keyframes spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
-
-#color-switcher {
-  background: none repeat scroll 0 0;
-  left: -189px;
-  position: fixed;
-  top: -43%;
-  width: 189px;
-  z-index: 100;
-  border: 1px solid var(--bs-border-color);
-  padding: 8px 10px;
-}
-#color-switcher div {
-  padding: 5px 10px;
-}
-#color-switcher div h3 {
-  font-size: 16px;
-  margin: 8px 3px 12px;
-  color: #fff;
-}
-
-ul.pattern {
-  list-style: none;
-  margin: 0;
-  overflow: hidden;
-  padding: 0;
-}
-ul.pattern li {
-  float: left;
-  margin: 2px;
-}
-ul.pattern li a {
-  cursor: pointer;
-  display: block;
-  height: 35px;
-  width: 35px;
-  border-radius: 16px 16px 0;
-  margin: 5px;
-}
-ul.pattern .color1 { background: #e65f78; }
-ul.pattern .color2 { background: #37b8df; }
-ul.pattern .color3 { background: #31b164; }
-ul.pattern .color4 { background: #5d69f6; }
-ul.pattern .color5 { background: #87ceeb; }
-ul.pattern .color6 { background: #f2b31a; }
 
 .about-social li a {
   color: #fff !important;
@@ -358,9 +259,6 @@ ul.pattern .color6 { background: #f2b31a; }
     color: var(--black) !important;
     margin: 0;
     line-height: 15px;
-  }
-  .h-100vh {
-    height: 100vh;
   }
   .header-name {
     font-size: 26px;
