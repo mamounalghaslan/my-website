@@ -121,6 +121,8 @@ p {
 
 .h-100vh {
   height: 100vh;
+  position: relative;
+  overflow: hidden;
 }
 
 .section-subtitle {
@@ -363,6 +365,9 @@ ul.pattern .color6 { background: #f2b31a; }
   }
   .header-name {
     font-size: 26px;
+  }
+  #about .mt-3 {
+    text-align: center;
   }
 }
 @media (min-width: 1200px) {
