@@ -360,8 +360,7 @@ ul.pattern .color6 { background: #f2b31a; }
     line-height: 15px;
   }
   .h-100vh {
-    height: auto;
-    padding: 120px 0 150px;
+    height: 100vh;
   }
   .header-name {
     font-size: 26px;
