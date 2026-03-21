@@ -43,26 +43,11 @@
         });
     },
 
-    KerriApp.prototype.initBackToTop = function() {
-        $(window).on('scroll', function() {
-            if ($(this).scrollTop() > 100) {
-                $('.back_top').fadeIn();
-            } else {
-                $('.back_top').fadeOut();
-            }
-        });
-        $('.back_top').click(function() {
-            $("html, body").animate({ scrollTop: 0 }, 1000);
-            return false;
-        });
-    },
-
     KerriApp.prototype.init = function() {
         this.initPreLoader();
         this.initStickyMenu();
         this.initScrollspy();
         this.initColorSwitcher();
-        this.initBackToTop();
     },
 
     $.KerriApp = new KerriApp, $.KerriApp.Constructor = KerriApp;
