@@ -9,12 +9,7 @@
     <link rel="stylesheet" type="text/css" href="assets/css/materialdesignicons.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<script>
-    window.addEventListener('DOMContentLoaded', function() {
-        document.body.setAttribute('data-bs-theme', 'dark');
-    });
-</script>
-<body>
+<body data-bs-theme="dark">
     <div id="preloader">
         <div id="status">
             <div class="spinner">Loading...</div>
@@ -24,8 +19,7 @@
     <nav class="navbar navbar-expand-lg custom-nav navbar-light fixed-top sticky">
         <div class="container">
             <a class="navbar-brand pt-0 logo" href="#">
-                <img src="assets/images/logo.png" alt="" class="img-fluid logo-light">
-                <img src="assets/images/logo-dark.png" alt="" class="img-fluid logo-dark">
+                <img src="assets/images/logo.png" alt="" class="img-fluid">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="mdi mdi-menu"></span>
@@ -262,7 +256,6 @@
                 </ul>
             </div>
         </div>
-        <button type="button" class="dark-light-btn border-0 rounded-0 rounded-end-2 fs-5 d-flex align-items-center justify-content-center" id="dataTheme"><i class="mdi mdi-brightness-4"></i> <i class="mdi mdi-brightness-7"></i></button>
     </div>
 
     <script src="assets/js/bootstrap.bundle.min.js"></script>

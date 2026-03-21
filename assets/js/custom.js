@@ -57,13 +57,3 @@ function($) {
     "use strict";
     $.KerriApp.init();
 }(window.jQuery);
-
-var dataTheme = document.getElementById('dataTheme');
-dataTheme.addEventListener('click', function() {
-    var body = document.body;
-    if (body.getAttribute('data-bs-theme')) {
-        body.removeAttribute('data-bs-theme');
-    } else {
-        body.setAttribute('data-bs-theme', 'dark');
-    }
-});
