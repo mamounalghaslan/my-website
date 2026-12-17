@@ -1,266 +1,196 @@
 <!DOCTYPE html>
-<html dir="ltr">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Mamoun Alghaslan</title>
-    <link rel="shortcut icon" href="assets/images/browser-logo.png">
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="assets/css/materialdesignicons.min.css">
+    <meta name="description" content="Mamoun Alghaslan, AI engineer and web developer: career and publications.">
+    <meta name="theme-color" content="#0f0f0f">
+    <link rel="icon" href="assets/images/browser-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
     <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/nav.js" defer></script>
 </head>
-<body data-bs-theme="dark">
-    <div id="preloader">
-        <div id="status">
-            <div class="spinner">Loading...</div>
+<body>
+    <header class="site-header">
+        <div class="wrap">
+            <a href="#home"><img src="assets/images/logo.svg" alt="Mamoun Alghaslan, home" width="1082" height="750"></a>
+            <nav aria-label="Sections">
+                <a href="#about">About</a>
+                <a href="#career">Career</a>
+                <a href="#publications">Publications</a>
+            </nav>
         </div>
-    </div>
+    </header>
 
-    <nav class="navbar navbar-expand-lg custom-nav navbar-light fixed-top sticky">
-        <div class="container">
-            <a class="navbar-brand pt-0 logo" href="#">
-                <img src="assets/images/logo.png" alt="" class="img-fluid">
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="mdi mdi-menu"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto" id="main_nav">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#home">Welcome</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#about">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#services">Career</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#blog">Publications</a>
-                    </li>
-                </ul>
-            </div>
+    <section class="hero" id="home">
+        <img class="hero-photo photo-1" src="assets/images/mountains/mountain_greece.jpg" alt="Rock pillars in Greece with the sun setting behind them" fetchpriority="high">
+        <img class="hero-photo photo-2" src="assets/images/mountains/mountains-grindelwald.jpg" alt="Sunset clouds over the mountains at Grindelwald">
+        <img class="hero-photo photo-3" src="assets/images/mountains/mountain_georgia.jpg" alt="Green mountain slopes in Georgia under heavy cloud">
+        <img class="hero-photo photo-4" src="assets/images/mountains/mountain_matterhorn.jpg" alt="The Matterhorn under a clear sky">
+        <div class="wrap hero-text">
+            <h1>Mamoun Alghaslan</h1>
+            <p>AI Engineer / Web Developer</p>
         </div>
-    </nav>
+    </section>
 
-    <section class="h-100vh align-items-center d-flex" id="home">
-        <div class="bg-overlay"></div>
-        <div class="container z-2">
-            <div class="row justify-content-center">
-                <div class="col-lg-12">
-                    <div class="text-center header-content mx-auto">
-                        <h4 class="text-white first-title mb-4">Welcome to my webpage</h4>
-                        <h1 class="header-name text-white text-capitalize mb-0">I'm <span class="element fw-bold"></span></h1>
-                        <p class="text-white mx-auto header-desc mt-4 text-center">Here you will find some information about my professional work. Hope you enjoy it!</p>
-                        <ul class="mb-0 about-social list-inline mt-4">
-                            <li class="list-inline-item"><a href="http://www.linkedin.com/in/mamounalghaslan"><i class="mdi mdi-linkedin"></i></a></li>
-                            <li class="list-inline-item"><a href="https://github.com/mamounalghaslan"><i class="mdi mdi-github-circle"></i></a></li>
-                            <li class="list-inline-item"><a href="https://x.com/mamounalghaslan"><i class="mdi mdi-twitter"></i></a></li>
-                        </ul>
-                    </div>
+    <main class="wrap">
+        <section class="split about" id="about">
+            <img class="portrait" src="assets/images/personal_1.jpg" alt="Portrait of Mamoun Alghaslan">
+            <div class="about-text">
+                <h2>About me</h2>
+                <p>I work in applied research as a senior data scientist, developing agentic products. Managed BI &amp; Analytics, overseeing dashboarding and reporting, and assisting with data governance. I spent most of my career as a web developer, building enterprise applications, during which I completed my Master's in Artificial Intelligence. My foundation began with a Bachelor in Software Engineering, and throughout my career, I've been passionate about bridging technical teams with business users, mentoring developers, and delivering high-impact solutions.</p>
+                <div class="profiles">
+                    <a class="primary" href="https://www.linkedin.com/in/mamounalghaslan">LinkedIn</a>
+                    <a href="https://github.com/mamounalghaslan">GitHub</a>
+                    <a href="https://x.com/mamounalghaslan">X</a>
                 </div>
             </div>
-        </div>
         </section>
 
-    <section class="section bg-overlay-white" id="about">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6">
-                    <div class="mt-3 text-center">
-                        <img src="assets/images/personal_1.jpg" alt="" class="img-fluid mx-auto d-block rounded-4 about-photo">
+        <section class="career" id="career">
+            <h2>Career</h2>
+            <div class="axis" aria-hidden="true"><span style="--year: 2008">2008</span><span style="--year: 2012">2012</span><span style="--year: 2016">2016</span><span style="--year: 2020">2020</span><span style="--year: 2024">2024</span></div>
+            <ol class="jobs">
+                <li>
+                    <div class="bar" style="--from: 2026; --to: 2027" aria-hidden="true"></div>
+                    <div class="split">
+                        <div class="job-title">
+                            <h3>Senior Data Scientist</h3>
+                            <p>Elm Company</p>
+                            <p class="date">Jan 2026 to now</p>
+                        </div>
+                        <div class="job-text">
+                            <p>Working in Applied Research, building agentic AI products for the legal domain: legal chat and research, contract drafting, and document summarization. Top contributor to the legal AI platform in 2026, taking it from its first release to client production. Leading research on its agents, covering retrieval, evaluation, and speed. Setting the team's standards for CI/CD, testing, releases, and AI-assisted coding. Stack: Python, FastAPI, LangChain, LangGraph, PostgreSQL, Milvus, Redis, and Kubernetes.</p>
+                        </div>
                     </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="mt-3">
-                        <h2>About Me</h2>
-                        <h4 class="mt-4"><span class="text-primary fw-bold">Mamoun Alghaslan</span></h4>
-                        <p class="text-muted mt-4">A Senior Data Scientist in Applied Research developing GenAI NLP products. Managed BI & Analytics, overseeing dashboarding and reporting, and assisting with data governance. I spent most of my career as a web developer, building enterprise applications, during which I completed my Master's in Artificial Intelligence. My foundation began with a Bachelor in Software Engineering, and throughout my career, I've been passionate about bridging technical teams with business users, mentoring developers, and delivering high-impact solutions.</p>
+                </li>
+                <li>
+                    <div class="bar" style="--from: 2024.75; --to: 2025.33" aria-hidden="true"></div>
+                    <div class="split">
+                        <div class="job-title">
+                            <h3>BI and Analytics Senior Manager</h3>
+                            <p>Abdulatif Jameel United Finance</p>
+                            <p class="date">Oct 2024 to Apr 2025</p>
+                        </div>
+                        <div class="job-text">
+                            <p>Led end-to-end BI solution development and governance across multiple domains using Power BI, SAP BO, and Looker; streamlined demand management and workflow processes via Azure DevOps and IT ticketing systems; and built a Dialogflow CX–Vertex AI conversational agent specializing in Saudi data governance and banking regulations.</p>
+                        </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                </li>
+                <li>
+                    <div class="bar" style="--from: 2022.58; --to: 2024.5" aria-hidden="true"></div>
+                    <div class="split">
+                        <div class="job-title">
+                            <h3>Master's (MX) in Artificial Intelligence</h3>
+                            <p>KFUPM</p>
+                            <p class="date">Aug 2022 to Jun 2024</p>
+                        </div>
+                        <div class="job-text">
+                            <p>Coursework spanning Foundations of AI, Machine Learning, Deep Learning, Mathematics for Data Science, Computer Vision, Natural Language Processing, and Evolutionary Computation &amp; Global Optimization. Developed a solid understanding of both theoretical and applied AI, with an award-winning project in Compliance Matching for Retail Shelf Monitoring, recognized as the university's Best Project. The work involved building an intelligent shelf monitoring system for out-of-stock detection using advanced deep learning and computer vision techniques, published in ICONIP2024, and another paper published at ArabicNLP 2024.</p>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="bar" style="--from: 2013.5; --to: 2024.75" aria-hidden="true"></div>
+                    <div class="split">
+                        <div class="job-title">
+                            <h3>Exploration System Analyst</h3>
+                            <p>Saudi Aramco</p>
+                            <p class="date">Jul 2013 to Sept 2024</p>
+                        </div>
+                        <div class="job-text">
+                            <p>Served as Lead Developer, Technical Advisor, Business Analyst, and Application Support specialist—leading workflow system development and rock sample management enhancements, delivering CI/CD-focused training, supporting RemoteQC deployment and database operations, and ensuring efficient, user-centered application performance across divisions.</p>
+                            <ul class="projects">
+                                <li>
+                                    <div class="project-head">
+                                        <h4>Upstream Document Approval Platform (UDAP)</h4>
+                                        <span>Feb 2021 to Sept 2024</span>
+                                    </div>
+                                    <p>Developed an approval workflow platform for publications, patents, and recognition. Led backend and frontend development, SAP workflow integration, legacy data migration, and automated testing. Delivered high-availability support up to executive level.</p>
+                                </li>
+                                <li>
+                                    <div class="project-head">
+                                        <h4>Core Information System (COINS)</h4>
+                                        <span>Apr 2020 to Sept 2024</span>
+                                    </div>
+                                    <p>Modernized two legacy modules and developed multiple components for managing the operations of one of the world's largest core storage facilities. Technologies included Java, Angular, and Oracle with a focus on scalability and maintainability.</p>
+                                </li>
+                                <li>
+                                    <div class="project-head">
+                                        <h4>Acquisition Information Management System (AIMS)</h4>
+                                        <span>Jun 2018 to Dec 2019</span>
+                                    </div>
+                                    <p>Built front-end dashboards for a seismic and non-seismic workflow management platform. Focused on enhancing usability, readability, and operational reporting.</p>
+                                </li>
+                                <li>
+                                    <div class="project-head">
+                                        <h4>Remote Quality Check (RemoteQC)</h4>
+                                        <span>Jan 2015 to Jul 2017</span>
+                                    </div>
+                                    <p>Development of a seismic field reporting platform analysing equipment status data at scale. Created simulations for performance tuning and delivered Angular training across the division.</p>
+                                </li>
+                                <li>
+                                    <div class="project-head">
+                                        <h4>Geologic &amp; Interpretation Application Support</h4>
+                                        <span>Jul 2013 to Dec 2014</span>
+                                    </div>
+                                    <p>Provided frontline support for seismic interpretation tools (Petrel, GeoFrame, etc.). Also managed deployments, licensing, and developed internal training content.</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="bar" style="--from: 2008.67; --to: 2013.42" aria-hidden="true"></div>
+                    <div class="split">
+                        <div class="job-title">
+                            <h3>Bachelor's in Software Engineering</h3>
+                            <p>KFUPM</p>
+                            <p class="date">Sept 2008 to May 2013</p>
+                        </div>
+                        <div class="job-text">
+                            <p>The program provided a solid foundation in software development and engineering principles. Covered the full software lifecycle, including requirements analysis, design, implementation, testing, and maintenance. Combined strong theoretical grounding in mathematics and computer science with practical experience through team projects and industrial training, emphasizing quality, collaboration, and modern development practices.</p>
+                        </div>
+                    </div>
+                </li>
+            </ol>
+        </section>
 
-    <section class="section bg-overlay-white" id="services">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-10">
-                    <div class="card border-0 border-start border-primary border-4 rounded-4 shadow-sm mb-4 card-transparent">
-                        <div class="card-body p-4">
-                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                                <h5 class="fw-bold mb-1">Senior Data Scientist — Elm Company</h5>
-                                <span class="badge bg-primary rounded-pill text-nowrap">Jan-2026—Current</span>
-                            </div>
-                            <p class="text-muted mt-3 mb-0">Working in Applied Research, building intelligent products including smart contract assistance, document summarization, legal research and analysis, and conversational interfaces. Developing full-stack AI applications using Python, FastAPI, LangChain, LangGraph, PostgreSQL, Milvus, and Redis with RAG pipelines. Leading vibe-coding strategy across the team—establishing best practices for handling generated artifacts, PR reviews, skill development, and aligning tooling for a unified development experience.</p>
-                        </div>
+        <section class="publications" id="publications">
+            <h2>Publications</h2>
+            <p>Thanks to everyone who I worked with to achieve these.</p>
+            <ul>
+                <li class="split">
+                    <p class="date">July 2025</p>
+                    <div>
+                        <h3><a href="https://www.researchgate.net/publication/394210447_RetailEye_Supervised_Contrastive_Learning_with_Compliance_Matching_for_Retail_Shelf_Monitoring">Supervised Contrastive Learning with Compliance Matching for Retail Shelf Monitoring</a></h3>
+                        <p>The paper introduces RetailEye, a two-stage deep learning system using YOLOv8s and EfficientNetV2-S/ResNet18 that leverages supervised contrastive learning to accurately detect and recognize grocery products in complex retail environments, outperforming one-stage methods and providing a new custom dataset for inventory management research.</p>
                     </div>
-                    <div class="card border-0 border-start border-primary border-4 rounded-4 shadow-sm mb-4 card-transparent">
-                        <div class="card-body p-4">
-                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                                <h5 class="fw-bold mb-1">BI and Analytics Senior Manager — Abdulatif Jameel United Finance</h5>
-                                <span class="badge bg-primary rounded-pill text-nowrap">Oct-2024—Apr-2025</span>
-                            </div>
-                            <p class="text-muted mt-3 mb-0">Led end-to-end BI solution development and governance across multiple domains using Power BI, SAP BO, and Looker; streamlined demand management and workflow processes via Azure DevOps and IT ticketing systems; and built a Dialogflow CX–Vertex AI conversational agent specializing in Saudi data governance and banking regulations.</p>
-                        </div>
+                </li>
+                <li class="split">
+                    <p class="date">August 2024</p>
+                    <div>
+                        <h3><a href="https://aclanthology.org/2024.arabicnlp-1.95/">MGKM at StanceEval2024 Fine-Tuning Large Language Models for Arabic Stance Detection</a></h3>
+                        <p>The study evaluates three large language models on the Arabic stance detection dataset MAWQIF and finds that fine-tuning, particularly with GPT-3.5-Turbo achieving a macro-F1 score of 82.93, significantly improves performance over prior BERT-based models, highlighting the promise of LLMs for Arabic language tasks.</p>
                     </div>
-                    <div class="card border-0 border-start border-primary border-4 rounded-4 shadow-sm mb-4 card-transparent">
-                        <div class="card-body p-4">
-                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                                <h5 class="fw-bold mb-1">Master's (MX) in Artificial Intelligence — KFUPM</h5>
-                                <span class="badge bg-primary rounded-pill text-nowrap">Aug-2022—Jun-2024</span>
-                            </div>
-                            <p class="text-muted mt-3 mb-0">Coursework spanning Foundations of AI, Machine Learning, Deep Learning, Mathematics for Data Science, Computer Vision, Natural Language Processing, and Evolutionary Computation & Global Optimization. Developed a solid understanding of both theoretical and applied AI, with an award-winning project in Compliance Matching for Retail Shelf Monitoring, recognized as the university's Best Project. The work involved building an intelligent shelf monitoring system for out-of-stock detection using advanced deep learning and computer vision techniques, published in ICONIP2024, and another paper published at ArabicNLP 2024.</p>
-                        </div>
+                </li>
+                <li class="split">
+                    <p class="date">March 2018</p>
+                    <div>
+                        <h3><a href="https://www.searchanddiscovery.com/pdfz/abstracts/pdf/2018/90319geo/abstracts/ndx_daubal.pdf.html">Saudi Aramco Remote Quality Control of Seismic Operations: Application-Driven Approach</a></h3>
+                        <p>The paper presents an automated quality control (QC) system for seismic acquisition operations that integrates diverse data types into a centralized database, using parallel processing, data normalization, and on-the-fly error correction to ensure consistent, efficient, and scalable monitoring of equipment performance and operational compliance.</p>
                     </div>
-                    <div class="card border-0 border-start border-primary border-4 rounded-4 shadow-sm mb-4 card-transparent">
-                        <div class="card-body p-4">
-                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                                <h5 class="fw-bold mb-1">Exploration System Analyst — Saudi Aramco</h5>
-                                <span class="badge bg-primary rounded-pill text-nowrap">Jul-2013—Sept-2024</span>
-                            </div>
-                            <p class="text-muted mt-3">Served as Lead Developer, Technical Advisor, Business Analyst, and Application Support specialist—leading workflow system development and rock sample management enhancements, delivering CI/CD-focused training, supporting RemoteQC deployment and database operations, and ensuring efficient, user-centered application performance across divisions.</p>
-                            <div class="mt-3">
-                                <div class="card border-0 border-start border-secondary border-3 rounded-3 mb-3 card-transparent">
-                                    <div class="card-body p-3">
-                                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                                            <h6 class="fw-bold mb-1">Upstream Document Approval Platform (UDAP)</h6>
-                                            <small class="text-muted fw-bold">Feb-2021—Sept-2024</small>
-                                        </div>
-                                        <p class="text-muted mt-2 mb-0">Developed an approval workflow platform for publications, patents, and recognition. Led backend and frontend development, SAP workflow integration, legacy data migration, and automated testing. Delivered high-availability support up to executive level.</p>
-                                    </div>
-                                </div>
-                                <div class="card border-0 border-start border-secondary border-3 rounded-3 mb-3 card-transparent">
-                                    <div class="card-body p-3">
-                                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                                            <h6 class="fw-bold mb-1">Core Information System (COINS)</h6>
-                                            <small class="text-muted fw-bold">Apr-2020—Sept-2024</small>
-                                        </div>
-                                        <p class="text-muted mt-2 mb-0">Modernized two legacy modules and developed multiple components for managing the operations of one of the world's largest core storage facilities. Technologies included Java, Angular, and Oracle with a focus on scalability and maintainability.</p>
-                                    </div>
-                                </div>
-                                <div class="card border-0 border-start border-secondary border-3 rounded-3 mb-3 card-transparent">
-                                    <div class="card-body p-3">
-                                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                                            <h6 class="fw-bold mb-1">Acquisition Information Management System (AIMS)</h6>
-                                            <small class="text-muted fw-bold">Jun-2018—Dec-2019</small>
-                                        </div>
-                                        <p class="text-muted mt-2 mb-0">Built front-end dashboards for a seismic and non-seismic workflow management platform. Focused on enhancing usability, readability, and operational reporting.</p>
-                                    </div>
-                                </div>
-                                <div class="card border-0 border-start border-secondary border-3 rounded-3 mb-3 card-transparent">
-                                    <div class="card-body p-3">
-                                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                                            <h6 class="fw-bold mb-1">Remote Quality Check (RemoteQC)</h6>
-                                            <small class="text-muted fw-bold">Jan-2015—Jul-2017</small>
-                                        </div>
-                                        <p class="text-muted mt-2 mb-0">Development of a seismic field reporting platform analysing equipment status data at scale. Created simulations for performance tuning and delivered Angular training across the division.</p>
-                                    </div>
-                                </div>
-                                <div class="card border-0 border-start border-secondary border-3 rounded-3 mb-3 card-transparent">
-                                    <div class="card-body p-3">
-                                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                                            <h6 class="fw-bold mb-1">Geologic & Interpretation Application Support</h6>
-                                            <small class="text-muted fw-bold">Jul-2013—Dec-2014</small>
-                                        </div>
-                                        <p class="text-muted mt-2 mb-0">Provided frontline support for seismic interpretation tools (Petrel, GeoFrame, etc.). Also managed deployments, licensing, and developed internal training content.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card border-0 border-start border-primary border-4 rounded-4 shadow-sm mb-4 card-transparent">
-                        <div class="card-body p-4">
-                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                                <h5 class="fw-bold mb-1">Bachelor's in Software Engineering — KFUPM</h5>
-                                <span class="badge bg-primary rounded-pill text-nowrap">Sept-2008—May-2013</span>
-                            </div>
-                            <p class="text-muted mt-3 mb-0">The program provided a solid foundation in software development and engineering principles. Covered the full software lifecycle, including requirements analysis, design, implementation, testing, and maintenance. Combined strong theoretical grounding in mathematics and computer science with practical experience through team projects and industrial training, emphasizing quality, collaboration, and modern development practices.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                </li>
+            </ul>
+        </section>
+    </main>
 
-    <section class="section bg-overlay-white pb-5" id="blog">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-12">
-                    <div class="text-center">
-                        <h2>Publications</h2>
-                        <p class="text-muted mx-auto section-subtitle mt-3">Thanks to everyone who I worked with to achieve these.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-4 d-flex mt-3">
-                    <div class="card border-0 rounded-4 shadow-sm h-100 card-transparent">
-                        <div class="card-body d-flex flex-column p-4">
-                            <h5 class="fw-bold mb-3">Supervised Contrastive Learning with Compliance Matching for Retail Shelf Monitoring</h5>
-                            <p class="h6 text-muted mb-0">July 2025</p>
-                            <p class="mt-3 text-muted flex-grow-1">The paper introduces RetailEye, a two-stage deep learning system using YOLOv8s and EfficientNetV2-S/ResNet18 that leverages supervised contrastive learning to accurately detect and recognize grocery products in complex retail environments, outperforming one-stage methods and providing a new custom dataset for inventory management research.</p>
-                            <p class="h6 mb-0 mt-auto"><a href="https://www.researchgate.net/publication/394210447_RetailEye_Supervised_Contrastive_Learning_with_Compliance_Matching_for_Retail_Shelf_Monitoring" class="text-muted fw-bold">Read More...</a></p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 d-flex mt-3">
-                    <div class="card border-0 rounded-4 shadow-sm h-100 card-transparent">
-                        <div class="card-body d-flex flex-column p-4">
-                            <h5 class="fw-bold mb-3">MGKM at StanceEval2024 Fine-Tuning Large Language Models for Arabic Stance Detection</h5>
-                            <p class="h6 text-muted mb-0">August 2024</p>
-                            <p class="mt-3 text-muted flex-grow-1">The study evaluates three large language models on the Arabic stance detection dataset MAWQIF and finds that fine-tuning, particularly with GPT-3.5-Turbo achieving a macro-F1 score of 82.93, significantly improves performance over prior BERT-based models, highlighting the promise of LLMs for Arabic language tasks.</p>
-                            <p class="h6 mb-0 mt-auto"><a href="https://aclanthology.org/2024.arabicnlp-1.95/" class="text-muted fw-bold">Read More...</a></p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 d-flex mt-3">
-                    <div class="card border-0 rounded-4 shadow-sm h-100 card-transparent">
-                        <div class="card-body d-flex flex-column p-4">
-                            <h5 class="fw-bold mb-3">Saudi Aramco Remote Quality Control of Seismic Operations: Application-Driven Approach</h5>
-                            <p class="h6 text-muted mb-0">March 2018</p>
-                            <p class="mt-3 text-muted flex-grow-1">The paper presents an automated quality control (QC) system for seismic acquisition operations that integrates diverse data types into a centralized database, using parallel processing, data normalization, and on-the-fly error correction to ensure consistent, efficient, and scalable monitoring of equipment performance and operational compliance.</p>
-                            <p class="h6 mb-0 mt-auto"><a href="https://www.searchanddiscovery.com/pdfz/abstracts/pdf/2018/90319geo/abstracts/ndx_daubal.pdf.html" class="text-muted fw-bold">Read More...</a></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="footer bg-overlay-white">
-        <div class="container">
-            <div class="row justify-content-center text-center">
-                <div class="col-md-12">
-                    <div class="text-center text-white footer-alt">
-                        <p class="copyright_content mb-0 mt-3">Thanks for visiting!</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <footer>
+        <img class="footer-photo" src="assets/images/mountains/mountain_standing.jpg" alt="Looking out over the Alps from a grassy ridge" loading="lazy">
+        <p class="wrap">Thanks for visiting!</p>
     </footer>
-
-    <script src="assets/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/jquery.min.js"></script>
-    <script src="assets/js/typed.umd.js"></script>
-    <script src="assets/js/jquery.backstretch.min.js"></script>
-    <script src="assets/js/custom.js"></script>
-    <script>
-        var typed = new Typed('.element', {
-            strings: ["Mamoun Alghaslan.", "An AI Engineer.", "A Web Developer."],
-            typeSpeed: 100,
-            backSpeed: 50,
-            backDelay: 2000,
-            loop: true
-        });
-        $.backstretch(["assets/images/mountains/mountain_standing.jpg",
-            "assets/images/mountains/mountains-grindelwald.jpg",
-            "assets/images/mountains/mountain_georgia.jpg",
-            "assets/images/mountains/mountain_greece.jpg",
-            "assets/images/mountains/mountain_matterhorn.jpg"], {
-            duration: 2500,
-            fade: 1500
-        });
-    </script>
 </body>
 </html>
