@@ -11,19 +11,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
     <link rel="stylesheet" href="assets/css/style.css">
-    <script src="assets/js/nav.js" defer></script>
 </head>
 <body>
-    <header class="site-header">
-        <div class="wrap">
-            <a href="#home"><img src="assets/images/logo.svg" alt="Mamoun Alghaslan, home" width="1082" height="750"></a>
-            <nav aria-label="Sections">
-                <a href="#about">About</a>
-                <a href="#career">Career</a>
-                <a href="#publications">Publications</a>
-            </nav>
-        </div>
-    </header>
 
     <section class="hero" id="home">
         <img class="hero-photo photo-1" src="assets/images/mountains/mountain_greece.jpg" alt="Rock pillars in Greece with the sun setting behind them" fetchpriority="high">
@@ -33,21 +22,18 @@
         <div class="wrap hero-text">
             <h1>Mamoun Alghaslan</h1>
             <p>AI Engineer / Web Developer</p>
+            <!-- Icons: Bootstrap Icons, MIT licence -->
+            <div class="profiles">
+                <a href="https://www.linkedin.com/in/mamounalghaslan" aria-label="LinkedIn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a>
+                <a href="https://github.com/mamounalghaslan" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a>
+                <a href="https://x.com/mamounalghaslan" aria-label="X"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a>
+            </div>
         </div>
     </section>
 
     <main class="wrap">
-        <section class="split about" id="about">
-            <img class="portrait" src="assets/images/personal_1.jpg" alt="Portrait of Mamoun Alghaslan">
-            <div class="about-text">
-                <h2>About me</h2>
-                <p>I work in applied research as a senior data scientist, developing agentic products. Managed BI &amp; Analytics, overseeing dashboarding and reporting, and assisting with data governance. I spent most of my career as a web developer, building enterprise applications, during which I completed my Master's in Artificial Intelligence. My foundation began with a Bachelor in Software Engineering, and throughout my career, I've been passionate about bridging technical teams with business users, mentoring developers, and delivering high-impact solutions.</p>
-                <div class="profiles">
-                    <a class="primary" href="https://www.linkedin.com/in/mamounalghaslan">LinkedIn</a>
-                    <a href="https://github.com/mamounalghaslan">GitHub</a>
-                    <a href="https://x.com/mamounalghaslan">X</a>
-                </div>
-            </div>
+        <section class="about" id="about" aria-label="About me">
+            <p>I work in applied research as a senior data scientist, developing agentic products. Managed BI &amp; Analytics, overseeing dashboarding and reporting, and assisting with data governance. I spent most of my career as a web developer, building enterprise applications, during which I completed my Master's in Artificial Intelligence. My foundation began with a Bachelor in Software Engineering, and throughout my career, I've been passionate about bridging technical teams with business users, mentoring developers, and delivering high-impact solutions.</p>
         </section>
 
         <section class="career" id="career">
@@ -58,12 +44,12 @@
                     <div class="bar" style="--from: 2026; --to: 2027" aria-hidden="true"></div>
                     <div class="split">
                         <div class="job-title">
-                            <h3>Senior Data Scientist</h3>
-                            <p>Elm Company</p>
+                            <img class="org-logo" src="assets/images/logos/elm.png" alt="Elm Company" width="456" height="180" style="--logo-height: 36px">
                             <p class="date">Jan 2026 to now</p>
+                            <h3>Senior Data Scientist</h3>
                         </div>
                         <div class="job-text">
-                            <p>Working in Applied Research, building agentic AI products for the legal domain: legal chat and research, contract drafting, and document summarization. Top contributor to the legal AI platform in 2026, taking it from its first release to client production. Leading research on its agents, covering retrieval, evaluation, and speed. Setting the team's standards for CI/CD, testing, releases, and AI-assisted coding. Stack: Python, FastAPI, LangChain, LangGraph, PostgreSQL, Milvus, Redis, and Kubernetes.</p>
+                            <p>Working in Applied Research, building agentic AI products for the legal domain: legal chat and research, contract drafting, and document summarization. Top contributor to the legal AI platform in 2026, taking it from its first release to client production. Laid the foundations for its agent research, and currently leading deployment across multiple versions of the platform. Setting the team's standards for CI/CD, testing, releases, and AI-assisted coding. Stack: Python, FastAPI, LangChain, LangGraph, PostgreSQL, Milvus, Redis, and Kubernetes.</p>
                         </div>
                     </div>
                 </li>
@@ -71,9 +57,9 @@
                     <div class="bar" style="--from: 2024.75; --to: 2025.33" aria-hidden="true"></div>
                     <div class="split">
                         <div class="job-title">
-                            <h3>BI and Analytics Senior Manager</h3>
-                            <p>Abdulatif Jameel United Finance</p>
+                            <img class="org-logo" src="assets/images/logos/alj-united-finance.svg" alt="Abdulatif Jameel United Finance" width="277" height="77" style="--logo-height: 46px">
                             <p class="date">Oct 2024 to Apr 2025</p>
+                            <h3>BI and Analytics Senior Manager</h3>
                         </div>
                         <div class="job-text">
                             <p>Led end-to-end BI solution development and governance across multiple domains using Power BI, SAP BO, and Looker; streamlined demand management and workflow processes via Azure DevOps and IT ticketing systems; and built a Dialogflow CX–Vertex AI conversational agent specializing in Saudi data governance and banking regulations.</p>
@@ -84,9 +70,9 @@
                     <div class="bar" style="--from: 2022.58; --to: 2024.5" aria-hidden="true"></div>
                     <div class="split">
                         <div class="job-title">
-                            <h3>Master's (MX) in Artificial Intelligence</h3>
-                            <p>KFUPM</p>
+                            <img class="org-logo" src="assets/images/logos/kfupm.svg" alt="KFUPM" width="300" height="49" style="--logo-height: 24px">
                             <p class="date">Aug 2022 to Jun 2024</p>
+                            <h3>Master's (MX) in Artificial Intelligence</h3>
                         </div>
                         <div class="job-text">
                             <p>Coursework spanning Foundations of AI, Machine Learning, Deep Learning, Mathematics for Data Science, Computer Vision, Natural Language Processing, and Evolutionary Computation &amp; Global Optimization. Developed a solid understanding of both theoretical and applied AI, with an award-winning project in Compliance Matching for Retail Shelf Monitoring, recognized as the university's Best Project. The work involved building an intelligent shelf monitoring system for out-of-stock detection using advanced deep learning and computer vision techniques, published in ICONIP2024, and another paper published at ArabicNLP 2024.</p>
@@ -97,9 +83,9 @@
                     <div class="bar" style="--from: 2013.5; --to: 2024.75" aria-hidden="true"></div>
                     <div class="split">
                         <div class="job-title">
-                            <h3>Exploration System Analyst</h3>
-                            <p>Saudi Aramco</p>
+                            <img class="org-logo" src="assets/images/logos/saudi-aramco.svg" alt="Saudi Aramco" width="596" height="168" style="--logo-height: 42px">
                             <p class="date">Jul 2013 to Sept 2024</p>
+                            <h3>Exploration Systems Analyst</h3>
                         </div>
                         <div class="job-text">
                             <p>Served as Lead Developer, Technical Advisor, Business Analyst, and Application Support specialist—leading workflow system development and rock sample management enhancements, delivering CI/CD-focused training, supporting RemoteQC deployment and database operations, and ensuring efficient, user-centered application performance across divisions.</p>
@@ -147,9 +133,9 @@
                     <div class="bar" style="--from: 2008.67; --to: 2013.42" aria-hidden="true"></div>
                     <div class="split">
                         <div class="job-title">
-                            <h3>Bachelor's in Software Engineering</h3>
-                            <p>KFUPM</p>
+                            <img class="org-logo" src="assets/images/logos/kfupm.svg" alt="KFUPM" width="300" height="49" style="--logo-height: 24px">
                             <p class="date">Sept 2008 to May 2013</p>
+                            <h3>Bachelor's in Software Engineering</h3>
                         </div>
                         <div class="job-text">
                             <p>The program provided a solid foundation in software development and engineering principles. Covered the full software lifecycle, including requirements analysis, design, implementation, testing, and maintenance. Combined strong theoretical grounding in mathematics and computer science with practical experience through team projects and industrial training, emphasizing quality, collaboration, and modern development practices.</p>

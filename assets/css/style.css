@@ -12,12 +12,11 @@
   --on-accent: #0d0d0d;
   --gutter: clamp(20px, 4vw, 48px);
   --photo-tone: saturate(0.55) brightness(0.72);
+  --logo-tone: grayscale(1);
   color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-
-html { scroll-padding-top: 84px; }
 
 body {
   margin: 0;
@@ -45,52 +44,15 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   padding-inline: var(--gutter);
 }
 
-/* Header */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: var(--bg-bar);
-}
-.site-header .wrap {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0 32px;
-  padding-block: 8px;
-}
-.site-header a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-}
-.site-header img { width: auto; height: 24px; }
-.site-header nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 clamp(16px, 2.4vw, 32px);
-}
-.site-header nav a { transition: color 0.2s, box-shadow 0.2s; }
-.site-header nav a[aria-current] {
-  color: var(--accent);
-  box-shadow: inset 0 -2px 0 var(--accent);
-}
-/* Keep the menu on one line on the narrowest phones */
-@media (max-width: 374px) {
-  .site-header .wrap { gap: 0 16px; }
-  .site-header nav { gap: 0 12px; font-size: 14px; }
-}
-
 /* Opening photos */
 .hero {
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  /* Fill the first screen below the 60px header, so nothing else shows on load. */
-  min-height: max(480px, calc(100vh - 60px));
-  min-height: max(480px, calc(100svh - 60px));
+  /* Fill the first screen, so nothing else shows on load. */
+  min-height: max(480px, 100vh);
+  min-height: max(480px, 100svh);
   overflow: hidden;
 }
 .hero-photo {
@@ -114,6 +76,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   flex-direction: column;
   gap: 18px;
   padding-bottom: 40px;
+  text-align: center;
 }
 .hero h1 {
   color: #fff;
@@ -122,7 +85,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   line-height: 1;
   letter-spacing: -0.05em;
 }
-.hero p {
+.hero-text > p {
   color: var(--accent-bright);
   font-size: clamp(18px, 1.7vw, 24px);
 }
@@ -168,35 +131,27 @@ h3 { text-wrap: balance; }
   .split > :first-child, .split > :last-child { flex: none; }
 }
 
-.about { gap: 32px 56px; align-items: flex-start; }
-.about > .portrait {
-  width: 100%;
-  max-width: 400px;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 30%;
-}
-.about-text {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-.about-text p { max-width: 64ch; font-size: 18px; }
+.about p { font-size: 18px; }
 
-.profiles { display: flex; flex-wrap: wrap; gap: 12px; }
-.profiles a {
+.profiles {
   display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+.profiles a {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
   background: var(--surface);
+  color: var(--text);
+  transition: background-color 0.2s, color 0.2s;
 }
-.profiles a.primary {
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 700;
-}
-.profiles a.primary:hover { background: #ffc107; }
+.profiles a:hover { background: #3d3d3d; color: #fff; }
+.profiles a:focus-visible { outline-color: var(--text); }
+.profiles svg { width: 22px; height: 22px; fill: currentColor; }
 
 /* Career: the bar above each entry shows when it fell between 2008 and 2027.
    Set --from and --to in years (2013.5 = mid-2013). */
@@ -215,6 +170,10 @@ h3 { text-wrap: balance; }
   left: calc((var(--year) - var(--start)) / var(--span) * 100%);
 }
 .jobs { display: flex; flex-direction: column; gap: 56px; }
+/* Centre the logo, employer, date and title against the description beside them */
+@media (min-width: 641px) {
+  .jobs .split { align-items: center; }
+}
 .bar {
   position: relative;
   height: 6px;
@@ -229,14 +188,23 @@ h3 { text-wrap: balance; }
   width: calc((var(--to) - var(--from)) / var(--span) * 100%);
   background: var(--accent);
 }
+/* Employer logos are dark-background versions, shown in grey to sit with the
+   matte palette. Each sets its own --logo-height so they look the same size. */
+.org-logo {
+  width: auto;
+  height: var(--logo-height, 36px);
+  max-width: 100%;
+  margin-bottom: 18px;
+  filter: var(--logo-tone);
+}
 .job-title h3 {
-  margin-bottom: 6px;
+  margin-top: 10px;
   font-size: 22px;
   line-height: 1.3;
   letter-spacing: -0.02em;
 }
 .date { color: var(--accent); }
-.job-text > p { max-width: 74ch; color: var(--text-soft); }
+.job-text > p { color: var(--text-soft); }
 
 .projects { margin-top: 24px; }
 .projects li { padding: 16px 0; border-top: 1px solid var(--line); }
@@ -249,7 +217,7 @@ h3 { text-wrap: balance; }
 }
 .projects h4 { font-size: 16px; font-weight: 700; }
 .project-head span { color: var(--text-muted); font-size: 14px; line-height: 27px; }
-.projects p { max-width: 74ch; margin-top: 6px; color: var(--text-muted); font-size: 15px; }
+.projects p { margin-top: 6px; color: var(--text-muted); font-size: 15px; }
 
 /* Publications */
 .publications > p { margin: 16px 0 28px; color: var(--text-muted); }
@@ -261,7 +229,18 @@ h3 { text-wrap: balance; }
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
 }
-.publications li p:not(.date) { max-width: 74ch; color: var(--text-muted); }
+.publications li p:not(.date) { color: var(--text-muted); }
+
+/* Body text runs flush to both edges of its column */
+.about p,
+.job-text > p,
+.projects p,
+.publications li p:not(.date) {
+  text-align: justify;
+  /* Break long words where needed, so the gaps between words stay small */
+  hyphens: auto;
+  hyphenate-limit-chars: 8 4 4;
+}
 
 /* Footer */
 .footer-photo {
@@ -271,7 +250,7 @@ h3 { text-wrap: balance; }
   object-position: 0 62%;
   filter: var(--photo-tone);
 }
-footer p { padding-block: 28px; }
+footer p { padding-block: 28px; text-align: center; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
