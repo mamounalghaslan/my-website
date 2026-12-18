@@ -1,7 +1,7 @@
 /* Matte Black: near-black surfaces, amber accent, one monospaced family. */
 :root {
   --bg: #121212;
-  --bg-bar: #0f0f0f;
+  --veil: rgba(18, 18, 18, 0.8);
   --surface: #272727;
   --line: #313131;
   --text: #e2e2e2;
@@ -11,7 +11,6 @@
   --accent-bright: #f59e0b;
   --on-accent: #0d0d0d;
   --gutter: clamp(20px, 4vw, 48px);
-  --photo-tone: saturate(0.55) brightness(0.72);
   --logo-tone: grayscale(1);
   color-scheme: dark;
 }
@@ -29,7 +28,7 @@ body {
 
 h1, h2, h3, h4, p, ul, ol { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
-img { display: block; }
+img, canvas { display: block; }
 
 a { color: var(--text); text-decoration: none; }
 a:hover { color: var(--accent); }
@@ -44,7 +43,31 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   padding-inline: var(--gutter);
 }
 
-/* Opening photos */
+/* The animated scene: a fixed layer behind the whole page. It fills the tallest
+   the screen can be, so it does not jump when a phone's address bar hides. */
+.scene {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  pointer-events: none;
+}
+.scene canvas, .field canvas { width: 100%; height: 100%; }
+/* What a node is doing, shown above it for a moment */
+.labels span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--accent-bright);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Opening screen */
 .hero {
   position: relative;
   display: flex;
@@ -53,25 +76,17 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   /* Fill the first screen, so nothing else shows on load. */
   min-height: max(480px, 100vh);
   min-height: max(480px, 100svh);
-  overflow: hidden;
 }
-.hero-photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.hero::after {
+/* Darkens the scene toward the bottom, into the veil the rest of the page sits on */
+.hero::before {
   content: "";
   position: absolute;
   inset: auto 0 0;
   height: 62%;
-  background: linear-gradient(to bottom, rgba(18, 18, 18, 0), rgba(18, 18, 18, 0.88) 58%, var(--bg));
+  background: linear-gradient(to bottom, rgba(18, 18, 18, 0), var(--veil) 58%);
 }
 .hero-text {
   position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -89,22 +104,23 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   color: var(--accent-bright);
   font-size: clamp(18px, 1.7vw, 24px);
 }
+/* A running log of the scene, like a terminal in the corner */
+.log {
+  position: absolute;
+  top: 18px;
+  left: var(--gutter);
+  color: #6f6f6f;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre;
+  pointer-events: none;
+}
+.log div::before { content: "  "; }
+.log div:last-child { color: var(--text-muted); }
+.log div:last-child::before { content: "$ "; color: var(--accent-bright); }
 
-/* Four photos over 24s: each holds 4.5s and fades over 1.5s. The first one
-   always sits underneath; the others fade in on top of it in turn. */
-.photo-1 { object-position: 50% 30%; filter: var(--photo-tone); }
-.photo-2 { object-position: 50% 0; filter: saturate(0.6) brightness(0.68); }
-.photo-3 { object-position: 50% 50%; filter: saturate(0.45) brightness(0.6); }
-.photo-4 { object-position: 50% 20%; filter: saturate(0.45) brightness(0.62); }
-.photo-2, .photo-3, .photo-4 { opacity: 0; }
-.photo-2 { animation: show-2 24s linear infinite; }
-.photo-3 { animation: show-3 24s linear infinite; }
-.photo-4 { animation: show-4 24s linear infinite; }
-@keyframes show-2 { 0%, 18.75% { opacity: 0; } 25%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
-@keyframes show-3 { 0%, 43.75% { opacity: 0; } 50%, 75% { opacity: 1; } 75.01%, 100% { opacity: 0; } }
-@keyframes show-4 { 0%, 68.75% { opacity: 0; } 75%, 93.75% { opacity: 1; } 100% { opacity: 0; } }
-
-/* Sections */
+/* Sections: everything below the opening screen sits on the veil */
+.sheet { background: var(--veil); }
 main {
   display: flex;
   flex-direction: column;
@@ -115,7 +131,21 @@ h2 {
   font-size: 36px;
   line-height: 1.2;
   letter-spacing: -0.03em;
+  text-transform: lowercase;
 }
+/* Headings read as a terminal prompt with a blinking cursor */
+h2::before { content: "> "; color: var(--accent-bright); }
+h2::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.95em;
+  margin-left: 0.22em;
+  vertical-align: -0.1em;
+  background: var(--accent-bright);
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
 h3 { text-wrap: balance; }
 
 /* Two columns that stack when there is no room */
@@ -126,10 +156,6 @@ h3 { text-wrap: balance; }
 }
 .split > :first-child { flex: 1 1 300px; min-width: 0; }
 .split > :last-child { flex: 2 1 520px; min-width: 0; }
-@media (max-width: 640px) {
-  .split { flex-direction: column; flex-wrap: nowrap; }
-  .split > :first-child, .split > :last-child { flex: none; }
-}
 
 .about p { font-size: 18px; }
 
@@ -188,6 +214,23 @@ h3 { text-wrap: balance; }
   width: calc((var(--to) - var(--from)) / var(--span) * 100%);
   background: var(--accent);
 }
+/* A packet travels the span of each bar, like the ones in the scene. Longer spans take longer. */
+.bar::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: calc((var(--from) - var(--start)) / var(--span) * 100%);
+  width: 12px;
+  height: 12px;
+  background: var(--accent-bright);
+  outline: 2px solid var(--bg);
+  opacity: 0;
+  animation: packet calc((var(--to) - var(--from)) * 0.3s + 1.07s) linear 1s infinite;
+}
+@keyframes packet {
+  12%, 88% { opacity: 1; }
+  100% { left: calc((var(--to) - var(--start)) / var(--span) * 100% - 12px); opacity: 0; }
+}
 /* Employer logos are dark-background versions, shown in grey to sit with the
    matte palette. Each sets its own --logo-height so they look the same size. */
 .org-logo {
@@ -206,9 +249,25 @@ h3 { text-wrap: balance; }
 .date { color: var(--accent); }
 .job-text > p { color: var(--text-soft); }
 
+/* Projects within a job, drawn as a directory tree */
 .projects { margin-top: 24px; }
-.projects li { padding: 16px 0; border-top: 1px solid var(--line); }
-.projects li:last-child { padding-bottom: 0; }
+.projects::before {
+  content: "projects/";
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.projects li { position: relative; padding: 10px 0 10px 34px; }
+.projects li::before, .projects li::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  background: #555;
+}
+.projects li::before { top: 0; bottom: 0; width: 1px; }
+.projects li:last-child::before { bottom: auto; height: 24px; }
+.projects li::after { top: 24px; width: 18px; height: 1px; }
 .project-head {
   display: flex;
   flex-wrap: wrap;
@@ -221,8 +280,10 @@ h3 { text-wrap: balance; }
 
 /* Publications */
 .publications > p { margin: 16px 0 28px; color: var(--text-muted); }
+.publications ul { counter-reset: pub; }
 .publications li { padding: 28px 0; border-top: 1px solid var(--line); }
 .publications h3 { margin-bottom: 10px; font-size: 20px; line-height: 1.5; }
+.publications h3::before { counter-increment: pub; content: "[" counter(pub) "] "; color: var(--accent); }
 .publications h3 a {
   text-decoration: underline;
   text-decoration-color: var(--accent);
@@ -242,19 +303,45 @@ h3 { text-wrap: balance; }
   hyphenate-limit-chars: 8 4 4;
 }
 
-/* Footer */
-.footer-photo {
-  width: 100%;
-  height: clamp(280px, 31vw, 520px);
-  object-fit: cover;
-  object-position: 0 62%;
-  filter: var(--photo-tone);
+/* Entries rise in as they are reached. Only once the script has started, so the
+   page still shows everything if it does not. */
+.js .jobs > li, .js .publications li {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s, transform 0.6s;
 }
-footer p { padding-block: 28px; text-align: center; }
+.js .jobs > li.in, .js .publications li.in { opacity: 1; transform: none; }
+/* ...and the amber span of a job's bar draws in from the left */
+.js .bar::before {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s;
+}
+.js .in .bar::before { transform: none; }
 
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+/* Footer: a second scene, then the sign-off */
+footer { background: var(--bg); }
+.field { height: clamp(280px, 31vw, 520px); }
+footer p { padding-block: 28px; text-align: center; }
+footer p::before { content: "> "; color: var(--accent-bright); }
+
+@media (max-width: 640px) {
+  .split { flex-direction: column; flex-wrap: nowrap; }
+  .split > :first-child, .split > :last-child { flex: none; }
+  h2 { font-size: 30px; }
+  /* Narrow columns justify badly: wide gaps between words */
+  .about p, .job-text > p, .projects p, .publications li p:not(.date) { text-align: start; }
+  .projects li { padding-left: 26px; }
+  .projects li::after { width: 12px; }
 }
+
+/* Small screens, upright or sideways: a shorter, smaller log, so it stays clear of the scene */
+@media (max-width: 640px), (max-height: 480px) {
+  .log { top: 12px; font-size: 11px; }
+  .log div:nth-last-child(n + 5) { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .photo-2, .photo-3, .photo-4 { animation: none; }
+  h2::after, .bar::after { animation: none; }
+  .js .jobs > li, .js .publications li, .js .bar::before { opacity: 1; transform: none; transition: none; }
 }
