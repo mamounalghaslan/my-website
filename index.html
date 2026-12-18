@@ -14,11 +14,14 @@
 </head>
 <body>
 
+    <!-- Decorative animations, drawn by assets/js/scene.js -->
+    <div class="scene" aria-hidden="true">
+        <canvas id="scene"></canvas>
+        <div class="labels" id="labels"></div>
+    </div>
+
     <section class="hero" id="home">
-        <img class="hero-photo photo-1" src="assets/images/mountains/mountain_greece.jpg" alt="Rock pillars in Greece with the sun setting behind them" fetchpriority="high">
-        <img class="hero-photo photo-2" src="assets/images/mountains/mountains-grindelwald.jpg" alt="Sunset clouds over the mountains at Grindelwald">
-        <img class="hero-photo photo-3" src="assets/images/mountains/mountain_georgia.jpg" alt="Green mountain slopes in Georgia under heavy cloud">
-        <img class="hero-photo photo-4" src="assets/images/mountains/mountain_matterhorn.jpg" alt="The Matterhorn under a clear sky">
+        <div class="log" id="log" aria-hidden="true"></div>
         <div class="wrap hero-text">
             <h1>Mamoun Alghaslan</h1>
             <p>AI Engineer / Web Developer</p>
@@ -31,6 +34,7 @@
         </div>
     </section>
 
+    <div class="sheet">
     <main class="wrap">
         <section class="about" id="about" aria-label="About me">
             <p>I work in applied research as a senior data scientist, developing agentic products. Managed BI &amp; Analytics, overseeing dashboarding and reporting, and assisting with data governance. I spent most of my career as a web developer, building enterprise applications, during which I completed my Master's in Artificial Intelligence. My foundation began with a Bachelor in Software Engineering, and throughout my career, I've been passionate about bridging technical teams with business users, mentoring developers, and delivering high-impact solutions.</p>
@@ -173,10 +177,21 @@
             </ul>
         </section>
     </main>
+    </div>
 
     <footer>
-        <img class="footer-photo" src="assets/images/mountains/mountain_standing.jpg" alt="Looking out over the Alps from a grassy ridge" loading="lazy">
+        <div class="field" aria-hidden="true"><canvas id="field"></canvas></div>
         <p class="wrap">Thanks for visiting!</p>
     </footer>
+
+    <script>
+        // Entries rise in as they scroll into view.
+        document.documentElement.classList.add('js');
+        const seen = new IntersectionObserver(entries => {
+            for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add('in'); seen.unobserve(entry.target); }
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.jobs > li, .publications li').forEach(el => seen.observe(el));
+    </script>
+    <script type="module" src="assets/js/scene.js"></script>
 </body>
 </html>
