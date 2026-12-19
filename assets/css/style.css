@@ -83,7 +83,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   position: absolute;
   inset: auto 0 0;
   height: 62%;
-  background: linear-gradient(to bottom, rgba(18, 18, 18, 0), var(--veil) 58%);
+  background: linear-gradient(to bottom, rgba(18, 18, 18, 0), var(--veil));
 }
 .hero-text {
   position: relative;
