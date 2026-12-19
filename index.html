@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Mamoun Alghaslan</title>
-    <meta name="description" content="Mamoun Alghaslan, AI engineer and web developer: career and publications.">
+    <meta name="description" content="Mamoun Alghaslan, senior data scientist building agentic AI: career, education and publications.">
     <meta name="theme-color" content="#0f0f0f">
     <link rel="icon" href="assets/images/browser-logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,14 +22,17 @@
 
     <section class="hero" id="home">
         <div class="log" id="log" aria-hidden="true"></div>
+        <!-- On wide screens assets/js/skills.js moves the skills map up here -->
+        <div class="hero-map" id="hero-map"></div>
         <div class="wrap hero-text">
             <h1>Mamoun Alghaslan</h1>
-            <p>AI Engineer / Web Developer</p>
+            <p>Senior Data Scientist / Agentic AI</p>
+            <p class="place">Based in Jeddah, Saudi Arabia</p>
             <!-- Icons: Bootstrap Icons, MIT licence -->
             <div class="profiles">
-                <a href="https://www.linkedin.com/in/mamounalghaslan" aria-label="LinkedIn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a>
-                <a href="https://github.com/mamounalghaslan" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a>
-                <a href="https://x.com/mamounalghaslan" aria-label="X"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a>
+                <a href="https://www.linkedin.com/in/mamounalghaslan" aria-label="LinkedIn"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="icon-linkedin" d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a>
+                <a href="https://github.com/mamounalghaslan" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="icon-github" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a>
+                <a href="https://x.com/mamounalghaslan" aria-label="X"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="icon-x" d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a>
             </div>
         </div>
     </section>
@@ -37,7 +40,43 @@
     <div class="sheet">
     <main class="wrap">
         <section class="about" id="about" aria-label="About me">
-            <p>I work in applied research as a senior data scientist, developing agentic products. Managed BI &amp; Analytics, overseeing dashboarding and reporting, and assisting with data governance. I spent most of my career as a web developer, building enterprise applications, during which I completed my Master's in Artificial Intelligence. My foundation began with a Bachelor in Software Engineering, and throughout my career, I've been passionate about bridging technical teams with business users, mentoring developers, and delivering high-impact solutions.</p>
+            <p>I build agentic AI products in Applied Research at Elm, currently for the legal domain: chat and research, contract drafting, and document summarization. Before that I spent eleven years building enterprise applications at Saudi Aramco, led BI and analytics at Abdul Latif Jameel United Finance, and completed a Master's in AI along the way. I like connecting technical teams with the people who use what they build.</p>
+        </section>
+
+        <section class="skills" id="skills">
+            <h2>Skills</h2>
+            <!-- A mind map. The links and the packets on them are drawn by assets/js/skills.js;
+                 the first three groups sit left of the logo, the last three right of it.
+                 Where the opening screen has room, the script moves the map up there and
+                 hides this section. -->
+            <div class="map">
+                <svg class="map-links" aria-hidden="true"></svg>
+                <div class="map-core"><img src="assets/images/logo.svg" alt="" width="1082" height="750"></div>
+                <div class="group">
+                    <h3>Agentic AI</h3>
+                    <ul><li>Python</li><li>LangGraph</li><li>LangChain</li><li>FastAPI</li><li>Milvus</li><li>Vertex AI</li><li>Dialogflow CX</li></ul>
+                </div>
+                <div class="group">
+                    <h3>Machine Learning</h3>
+                    <ul><li>Deep Learning</li><li>Computer Vision</li><li>Natural Language Processing</li><li>LLM Fine-tuning</li><li>Optimization</li></ul>
+                </div>
+                <div class="group">
+                    <h3>BI &amp; Analytics</h3>
+                    <ul><li>Power BI</li><li>SAP BO</li><li>Google Looker</li><li>ETL</li><li>Data Modeling</li><li>Data Governance</li></ul>
+                </div>
+                <div class="group">
+                    <h3>Backend &amp; Web</h3>
+                    <ul><li>Java</li><li>Angular</li><li>RESTful APIs</li><li>PL/SQL</li><li>Oracle</li><li>PostgreSQL</li><li>Redis</li></ul>
+                </div>
+                <div class="group">
+                    <h3>DevOps</h3>
+                    <ul><li>CI/CD</li><li>Kubernetes</li><li>Containerization</li><li>Azure DevOps</li><li>Automated Testing</li><li>Application Deployment</li></ul>
+                </div>
+                <div class="group">
+                    <h3>Leadership</h3>
+                    <ul><li>Requirements Elicitation</li><li>Sprint Management</li><li>Demand Management</li><li>Technical Training</li><li>Workflow Automation</li></ul>
+                </div>
+            </div>
         </section>
 
         <section class="career" id="career">
@@ -53,7 +92,7 @@
                             <h3>Senior Data Scientist</h3>
                         </div>
                         <div class="job-text">
-                            <p>Working in Applied Research, building agentic AI products for the legal domain: legal chat and research, contract drafting, and document summarization. Top contributor to the legal AI platform in 2026, taking it from its first release to client production. Laid the foundations for its agent research, and currently leading deployment across multiple versions of the platform. Setting the team's standards for CI/CD, testing, releases, and AI-assisted coding. Stack: Python, FastAPI, LangChain, LangGraph, PostgreSQL, Milvus, Redis, and Kubernetes.</p>
+                            <p>Working in Applied Research, building agentic AI products for the legal domain: legal chat and research, contract drafting, and document summarization. Top contributor to the legal AI platform's codebase, deployments and maintenance in 2026, taking it from its first release to client production. Led the research and laid the foundation for a full rework of the system, then oversaw the AI engineers who built out its agent tools, skills, retrieval and datasets. Currently leading deployment across multiple versions of the platform, and setting the team's standards for CI/CD, testing, releases, and AI-assisted coding. Stack: Python, FastAPI, LangChain, LangGraph, PostgreSQL, Milvus, Redis, and Kubernetes.</p>
                         </div>
                     </div>
                 </li>
@@ -71,19 +110,6 @@
                     </div>
                 </li>
                 <li>
-                    <div class="bar" style="--from: 2022.58; --to: 2024.5" aria-hidden="true"></div>
-                    <div class="split">
-                        <div class="job-title">
-                            <img class="org-logo" src="assets/images/logos/kfupm.svg" alt="KFUPM" width="300" height="49" style="--logo-height: 24px">
-                            <p class="date">Aug 2022 to Jun 2024</p>
-                            <h3>Master's (MX) in Artificial Intelligence</h3>
-                        </div>
-                        <div class="job-text">
-                            <p>Coursework spanning Foundations of AI, Machine Learning, Deep Learning, Mathematics for Data Science, Computer Vision, Natural Language Processing, and Evolutionary Computation &amp; Global Optimization. Developed a solid understanding of both theoretical and applied AI, with an award-winning project in Compliance Matching for Retail Shelf Monitoring, recognized as the university's Best Project. The work involved building an intelligent shelf monitoring system for out-of-stock detection using advanced deep learning and computer vision techniques, published in ICONIP2024, and another paper published at ArabicNLP 2024.</p>
-                        </div>
-                    </div>
-                </li>
-                <li>
                     <div class="bar" style="--from: 2013.5; --to: 2024.75" aria-hidden="true"></div>
                     <div class="split">
                         <div class="job-title">
@@ -96,40 +122,60 @@
                             <ul class="projects">
                                 <li>
                                     <div class="project-head">
-                                        <h4>Upstream Document Approval Platform (UDAP)</h4>
+                                        <h4>/UDAP <span>[Upstream Document Approval Platform]</span></h4>
                                         <span>Feb 2021 to Sept 2024</span>
                                     </div>
                                     <p>Developed an approval workflow platform for publications, patents, and recognition. Led backend and frontend development, SAP workflow integration, legacy data migration, and automated testing. Delivered high-availability support up to executive level.</p>
                                 </li>
                                 <li>
                                     <div class="project-head">
-                                        <h4>Core Information System (COINS)</h4>
+                                        <h4>/COINS <span>[Core Information System]</span></h4>
                                         <span>Apr 2020 to Sept 2024</span>
                                     </div>
                                     <p>Modernized two legacy modules and developed multiple components for managing the operations of one of the world's largest core storage facilities. Technologies included Java, Angular, and Oracle with a focus on scalability and maintainability.</p>
                                 </li>
                                 <li>
                                     <div class="project-head">
-                                        <h4>Acquisition Information Management System (AIMS)</h4>
+                                        <h4>/AIMS <span>[Acquisition Information Management System]</span></h4>
                                         <span>Jun 2018 to Dec 2019</span>
                                     </div>
                                     <p>Built front-end dashboards for a seismic and non-seismic workflow management platform. Focused on enhancing usability, readability, and operational reporting.</p>
                                 </li>
                                 <li>
                                     <div class="project-head">
-                                        <h4>Remote Quality Check (RemoteQC)</h4>
+                                        <h4>/RemoteQC <span>[Remote Quality Check]</span></h4>
                                         <span>Jan 2015 to Jul 2017</span>
                                     </div>
                                     <p>Development of a seismic field reporting platform analysing equipment status data at scale. Created simulations for performance tuning and delivered Angular training across the division.</p>
                                 </li>
                                 <li>
                                     <div class="project-head">
-                                        <h4>Geologic &amp; Interpretation Application Support</h4>
+                                        <h4>/app-support <span>[Geologic &amp; Interpretation Application Support]</span></h4>
                                         <span>Jul 2013 to Dec 2014</span>
                                     </div>
                                     <p>Provided frontline support for seismic interpretation tools (Petrel, GeoFrame, etc.). Also managed deployments, licensing, and developed internal training content.</p>
                                 </li>
                             </ul>
+                        </div>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <section class="education" id="education">
+            <h2>Education</h2>
+            <div class="axis" aria-hidden="true"><span style="--year: 2008">2008</span><span style="--year: 2012">2012</span><span style="--year: 2016">2016</span><span style="--year: 2020">2020</span><span style="--year: 2024">2024</span></div>
+            <ol class="jobs">
+                <li>
+                    <div class="bar" style="--from: 2022.58; --to: 2024.5" aria-hidden="true"></div>
+                    <div class="split">
+                        <div class="job-title">
+                            <img class="org-logo" src="assets/images/logos/kfupm.svg" alt="KFUPM" width="300" height="49" style="--logo-height: 24px">
+                            <p class="date">Aug 2022 to Jun 2024</p>
+                            <h3>Master's (MX) in Artificial Intelligence</h3>
+                        </div>
+                        <div class="job-text">
+                            <p>Completed alongside full-time work at Saudi Aramco. Coursework spanning Foundations of AI, Machine Learning, Deep Learning, Mathematics for Data Science, Computer Vision, Natural Language Processing, and Evolutionary Computation &amp; Global Optimization. Developed a solid understanding of both theoretical and applied AI, with an award-winning project in Compliance Matching for Retail Shelf Monitoring, recognized as the university's Best Project. The work involved building an intelligent shelf monitoring system for out-of-stock detection using advanced deep learning and computer vision techniques, published in ICONIP2024, and another paper published at ArabicNLP 2024.</p>
                         </div>
                     </div>
                 </li>
@@ -151,24 +197,24 @@
 
         <section class="publications" id="publications">
             <h2>Publications</h2>
-            <p>Thanks to everyone who I worked with to achieve these.</p>
+            <p>With thanks to my co-authors.</p>
             <ul>
                 <li class="split">
-                    <p class="date">July 2025</p>
+                    <p class="date">July 2025 <span>ICONIP 2024</span></p>
                     <div>
                         <h3><a href="https://www.researchgate.net/publication/394210447_RetailEye_Supervised_Contrastive_Learning_with_Compliance_Matching_for_Retail_Shelf_Monitoring">Supervised Contrastive Learning with Compliance Matching for Retail Shelf Monitoring</a></h3>
                         <p>The paper introduces RetailEye, a two-stage deep learning system using YOLOv8s and EfficientNetV2-S/ResNet18 that leverages supervised contrastive learning to accurately detect and recognize grocery products in complex retail environments, outperforming one-stage methods and providing a new custom dataset for inventory management research.</p>
                     </div>
                 </li>
                 <li class="split">
-                    <p class="date">August 2024</p>
+                    <p class="date">August 2024 <span>ArabicNLP 2024</span></p>
                     <div>
                         <h3><a href="https://aclanthology.org/2024.arabicnlp-1.95/">MGKM at StanceEval2024 Fine-Tuning Large Language Models for Arabic Stance Detection</a></h3>
                         <p>The study evaluates three large language models on the Arabic stance detection dataset MAWQIF and finds that fine-tuning, particularly with GPT-3.5-Turbo achieving a macro-F1 score of 82.93, significantly improves performance over prior BERT-based models, highlighting the promise of LLMs for Arabic language tasks.</p>
                     </div>
                 </li>
                 <li class="split">
-                    <p class="date">March 2018</p>
+                    <p class="date">March 2018 <span>GEO 2018</span></p>
                     <div>
                         <h3><a href="https://www.searchanddiscovery.com/pdfz/abstracts/pdf/2018/90319geo/abstracts/ndx_daubal.pdf.html">Saudi Aramco Remote Quality Control of Seismic Operations: Application-Driven Approach</a></h3>
                         <p>The paper presents an automated quality control (QC) system for seismic acquisition operations that integrates diverse data types into a centralized database, using parallel processing, data normalization, and on-the-fly error correction to ensure consistent, efficient, and scalable monitoring of equipment performance and operational compliance.</p>
@@ -181,17 +227,25 @@
 
     <footer>
         <div class="field" aria-hidden="true"><canvas id="field"></canvas></div>
-        <p class="wrap">Thanks for visiting!</p>
+        <div class="wrap sign-off">
+            <p>Thanks for visiting!</p>
+            <div class="profiles">
+                <a href="https://www.linkedin.com/in/mamounalghaslan" aria-label="LinkedIn"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-linkedin"/></svg></a>
+                <a href="https://github.com/mamounalghaslan" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-github"/></svg></a>
+                <a href="https://x.com/mamounalghaslan" aria-label="X"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-x"/></svg></a>
+            </div>
+        </div>
     </footer>
 
     <script>
-        // Entries rise in as they scroll into view.
+        // Entries rise in, and the skills map draws itself, as they scroll into view.
         document.documentElement.classList.add('js');
         const seen = new IntersectionObserver(entries => {
             for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add('in'); seen.unobserve(entry.target); }
         }, { threshold: 0.15 });
-        document.querySelectorAll('.jobs > li, .publications li').forEach(el => seen.observe(el));
+        document.querySelectorAll('.map, .jobs > li, .publications li').forEach(el => seen.observe(el));
     </script>
     <script type="module" src="assets/js/scene.js"></script>
+    <script type="module" src="assets/js/skills.js"></script>
 </body>
 </html>
