@@ -1,5 +1,6 @@
 // The two animations on the page, drawn with three.js:
-//   #scene  a mesh of agents and clusters, fixed behind the whole page
+//   #scene  a mesh of agents and clusters, fixed behind the whole page; different on every
+//           visit, and changing as systems plug in and out, grow, shrink and move
 //   #field  clusters over a floor with agents running between them, in the footer
 import {
   AdditiveBlending, BoxGeometry, BufferAttribute, BufferGeometry, Color, EdgesGeometry,
@@ -18,16 +19,6 @@ const pick = list => list[Math.floor(Math.random() * list.length)];
 const mix = (a, b, k) => a + (b - a) * k;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
-// A seeded random, so the mesh has the same layout on every visit.
-function seeded(a) {
-  return () => {
-    a = a + 0x6D2B79F5 | 0;
-    let t = Math.imul(a ^ a >>> 15, 1 | a);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  };
-}
-
 // A unit cube whose faces carry their own shade, so it looks lit without lights.
 function shadedBox() {
   const box = new BoxGeometry(1, 1, 1);
@@ -77,7 +68,8 @@ function linkLines(max) {
 }
 
 /* A cluster: cubes on a small grid with gaps, sliding into free neighbouring slots.
-   It shuffles fast and glows while it is busy, and barely stirs when idle. */
+   It shuffles fast and glows while it is busy, and barely stirs when idle.
+   grow() adds a cube in a free slot and shrink() takes one away. */
 const CUBE = new Color('#343434'), CUBE_EDGE = new Color('#646464'), FRAME = new Color('#4a4a4a');
 const SIDES = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
@@ -89,17 +81,21 @@ function makeCluster([nx, ny, nz], step, cube) {
   const inside = c => c[0] >= 0 && c[0] < nx && c[1] >= 0 && c[1] < ny && c[2] >= 0 && c[2] < nz;
   const slots = new Map(), cubes = [];
   const fill = nx * ny * nz <= 8 ? 0.62 : 0.5;
-  for (let x = 0; x < nx; x++) for (let y = 0; y < ny; y++) for (let z = 0; z < nz; z++) {
-    if (Math.random() > fill) continue;
+  // size: 0 to 1, how far a cube has grown in (or, once it is leaving, shrunk away)
+  function add(x, y, z, size) {
     const mat = solid(CUBE), edgeMat = new LineBasicMaterial({ color: CUBE_EDGE.clone() });
     const mesh = new Mesh(BOX, mat);
-    mesh.scale.setScalar(cube);
+    mesh.scale.setScalar(Math.max(1e-4, cube * size));
     mesh.add(new LineSegments(BOX_EDGES, edgeMat));
-    const c = { mesh, mat, edgeMat, cell: [x, y, z], heat: 0, move: null };
+    const c = { mesh, mat, edgeMat, cell: [x, y, z], heat: 0, move: null, size, leaving: false };
     place(c.cell, mesh.position);
     group.add(mesh);
     slots.set(key(x, y, z), c);
     cubes.push(c);
+    return c;
+  }
+  for (let x = 0; x < nx; x++) for (let y = 0; y < ny; y++) for (let z = 0; z < nz; z++) {
+    if (Math.random() <= fill) add(x, y, z, 1);
   }
   // The faint outer frame that makes the cubes read as one system.
   const size = new Vector3(nx, ny, nz).multiplyScalar(step).addScalar(0.18);
@@ -112,7 +108,7 @@ function makeCluster([nx, ny, nz], step, cube) {
   function slide() {
     if (!cubes.length || moving >= 3) return;
     const c = pick(cubes);
-    if (c.move) return;
+    if (c.move || c.leaving) return;
     for (const d of SIDES.slice().sort(() => Math.random() - 0.5)) {
       const to = [c.cell[0] + d[0], c.cell[1] + d[1], c.cell[2] + d[2]];
       if (!inside(to) || slots.has(key(...to))) continue;
@@ -125,13 +121,39 @@ function makeCluster([nx, ny, nz], step, cube) {
 
   const cluster = {
     group, size, heat: 0, busy: 0,
+    grow() {
+      const free = [];
+      for (let x = 0; x < nx; x++) for (let y = 0; y < ny; y++) for (let z = 0; z < nz; z++) if (!slots.has(key(x, y, z))) free.push([x, y, z]);
+      if (!free.length) return false;
+      add(...pick(free), 0).heat = 1;
+      return true;
+    },
+    shrink() {
+      const still = cubes.filter(c => !c.move && !c.leaving);
+      if (still.length < 3) return false;
+      pick(still).leaving = true;
+      return true;
+    },
     update(dt) {
       if (cluster.busy > 0) cluster.heat = Math.min(1, cluster.heat + dt * 4);
       else cluster.heat *= Math.exp(-1.5 * dt);
       const heat = cluster.heat, every = mix(1.1, 0.07, heat);
       since += dt;
       while (since > every) { since -= every; slide(); }
-      for (const c of cubes) {
+      for (let i = cubes.length - 1; i >= 0; i--) {
+        const c = cubes[i];
+        if (c.leaving || c.size < 1) {
+          c.size = clamp(c.size + (c.leaving ? -dt : dt) * 2.2, 0, 1);
+          c.mesh.scale.setScalar(Math.max(1e-4, cube * ease(c.size)));
+          if (c.leaving && c.size === 0) {
+            slots.delete(key(...c.cell));
+            group.remove(c.mesh);
+            c.mat.dispose();
+            c.edgeMat.dispose();
+            cubes.splice(i, 1);
+            continue;
+          }
+        }
         if (c.move) {
           const m = c.move;
           m.t += dt / m.time;
@@ -171,9 +193,9 @@ addEventListener('pointermove', e => {
 }, { passive: true });
 
 let lastLog = 0;
-function log(text) {
+function log(text, always) {
   const now = performance.now();
-  if (now - lastLog < 700) return;
+  if (!always && now - lastLog < 700) return;
   lastLog = now;
   const line = document.createElement('div');
   line.textContent = text;
@@ -181,83 +203,128 @@ function log(text) {
   if (logEl.children.length > 6) logEl.firstChild.remove();
 }
 
+// How far back the camera stands, and how many cells of mesh it takes to fill the screen.
+const FOV = 40, CELL = 4.4;
+function meshView(aspect) {
+  const z = Math.max(24, 17.9 / aspect); // further back on narrow screens, so they still show a few columns
+  const high = 2 * z * Math.tan(FOV * Math.PI / 360);
+  // Wider and taller than the screen, so the edges stay out of sight as the mesh turns.
+  return {
+    z,
+    cols: Math.max(3, Math.round((high * aspect * 1.25 + 4) / CELL)),
+    rows: Math.max(3, Math.round((high * 1.1 + 2) / CELL))
+  };
+}
+
 function buildMesh(w, h) {
-  // A phone held upright gets a taller, smaller mesh; anything wider gets the broad one.
-  const tall = w < h;
-  const reach = tall ? [5, 8.5, 4] : [12, 4, 5];
-  const rand = seeded(19);
+  const { cols, rows } = meshView(w / h);
   const scene = new Scene();
   scene.fog = new Fog(BG, 16, 38);
-  const camera = new PerspectiveCamera(40, w / h, 0.1, 140);
+  const camera = new PerspectiveCamera(FOV, w / h, 0.1, 140);
   const world = new Group();
-  world.position.y = tall ? 3 : 1.8; // sits above the name
   scene.add(world);
 
   const BODY = new Color('#2a2a2a'), EDGE = new Color('#6e6e6e'), HOT = AMBER.clone().multiplyScalar(0.5);
-  const nodes = [];
-  for (let tries = 0; nodes.length < (tall ? 14 : 20) && tries < 6000; tries++) {
-    const pos = new Vector3(...reach.map(r => Math.round((rand() * 2 - 1) * r)));
-    if (nodes.some(n => n.pos.distanceTo(pos) < 3.7)) continue;
-    const node = { id: nodes.length + 1, pos, heat: 0, busy: 0, links: [] };
-    if (nodes.length < (tall ? 4 : 6)) {
-      rand(); // one draw per node, cluster or not, keeps the layout the same on every visit
-      node.cluster = makeCluster([3, 3, 3], 0.7, 0.58);
-      node.cluster.group.position.copy(pos);
-      node.height = node.cluster.size.y;
-      world.add(node.cluster.group);
-    } else {
-      node.height = 0.6 + rand() * 0.5;
-      node.body = solid(BODY);
-      node.edge = new LineBasicMaterial({ color: EDGE.clone() });
-      const cube = new Mesh(BOX, node.body);
-      cube.add(new LineSegments(BOX_EDGES, node.edge));
-      cube.position.copy(pos);
-      cube.scale.setScalar(node.height);
-      world.add(cube);
-    }
+  const WIRE = new Color('#3a3a3a');
+  const SIZES = [[3, 3, 3], [3, 3, 3], [2, 2, 2], [3, 2, 3], [2, 3, 2]];
+  const VERBS = ['plan', 'search', 'read', 'tool_call', 'write', 'review', 'test', 'retrieve', 'summarize', 'merge', 'deploy', 'ok'];
+
+  // The mesh lives on a grid of cells, one system to a cell at most, which keeps it spread
+  // evenly over the screen. Some cells stay empty, so systems have room to move and join.
+  const cells = [];
+  for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) cells.push({ c, r, node: null });
+  const jitter = () => Math.round((Math.random() * 2 - 1) * 1.2);
+  const spot = cell => new Vector3(
+    (cell.c - (cols - 1) / 2) * CELL + jitter(),
+    (cell.r - (rows - 1) / 2) * CELL + jitter(),
+    Math.round((Math.random() * 2 - 1) * 5));
+  const most = Math.round(cells.length * 0.93), fewest = Math.round(cells.length * 0.7);
+  const mostClusters = Math.round(cells.length * 0.3), fewestClusters = Math.round(cells.length * 0.14);
+
+  const nodes = [], links = [], packets = [];
+  const name = n => (n.cluster && n.big === 1 ? 'cluster-' : 'agent-') + pad(n.id);
+
+  // A system is a single agent cube that can grow into a cluster and shrink back.
+  //   shown: 0 while plugging in or out, 1 once it is there
+  //   form: 0 a single cube, 1 a cluster; big is the form it is heading for
+  function spawn(cell, asCluster, shown) {
+    let id = 1;
+    while (nodes.some(n => n.id === id)) id++;
+    const node = { id, cell, pos: spot(cell), size: 0.6 + Math.random() * 0.5, shown, form: 0, big: 0, heat: 0, busy: 0, links: [], move: null, cluster: null, leaving: false };
+    node.holder = new Group();
+    node.body = solid(BODY);
+    node.edge = new LineBasicMaterial({ color: EDGE.clone() });
+    node.cube = new Mesh(BOX, node.body);
+    node.cube.add(new LineSegments(BOX_EDGES, node.edge));
+    node.holder.add(node.cube);
+    world.add(node.holder);
+    cell.node = node;
     nodes.push(node);
+    if (asCluster) { enlarge(node); node.form = 1; }
+    return node;
+  }
+  function enlarge(node) {
+    node.cluster = makeCluster(pick(SIZES), 0.7, 0.58);
+    node.holder.add(node.cluster.group);
+    node.big = 1;
   }
 
-  // Each node links to its two nearest neighbours, routed along the axes like a circuit.
-  const seen = new Set(), wires = [];
-  for (const a of nodes) {
-    const near = nodes.filter(n => n !== a).sort((p, q) => a.pos.distanceTo(p.pos) - a.pos.distanceTo(q.pos)).slice(0, 2);
-    for (const b of near) {
-      const id = Math.min(a.id, b.id) + '-' + Math.max(a.id, b.id);
-      if (seen.has(id)) continue;
-      seen.add(id);
-      const pts = [a.pos];
-      for (const corner of [new Vector3(b.pos.x, a.pos.y, a.pos.z), new Vector3(b.pos.x, b.pos.y, a.pos.z), b.pos]) {
-        if (corner.distanceTo(pts[pts.length - 1]) > 1e-6) pts.push(corner);
+  // Every system links to its two nearest neighbours, routed along the axes like a circuit.
+  // Called whenever the mesh changes: links that are no longer wanted pull back, new ones reach out.
+  const pair = (a, b) => Math.min(a.id, b.id) + '-' + Math.max(a.id, b.id);
+  function relink() {
+    const staying = nodes.filter(n => !n.leaving), wanted = new Map();
+    for (const a of staying) {
+      const near = staying.filter(n => n !== a).sort((p, q) => a.pos.distanceToSquared(p.pos) - a.pos.distanceToSquared(q.pos)).slice(0, 2);
+      for (const b of near) wanted.set(pair(a, b), [a, b]);
+    }
+    for (const link of links) {
+      const id = pair(link.a, link.b);
+      if (wanted.has(id)) { link.dying = false; wanted.delete(id); }
+      else if (!link.dying) {
+        link.dying = true;
+        // It pulls back toward the end that is staying.
+        if (link.a.leaving) link.from = link.b;
+        else if (link.b.leaving) link.from = link.a;
       }
-      const legs = [];
-      let length = 0;
-      for (let i = 1; i < pts.length; i++) {
-        legs.push(pts[i].distanceTo(pts[i - 1]));
-        length += legs[i - 1];
-        wires.push(pts[i - 1].x, pts[i - 1].y, pts[i - 1].z, pts[i].x, pts[i].y, pts[i].z);
-      }
-      const link = { a, b, pts, legs, length };
+    }
+    for (const [a, b] of wanted.values()) {
+      // A new link reaches out from the newer of its two ends.
+      const link = { a, b, from: b.shown < a.shown ? b : a, reach: 0, dying: false, flash: 0, pts: [a.pos, new Vector3(), new Vector3(), b.pos], legs: [0, 0, 0], length: 0 };
+      links.push(link);
       a.links.push(link);
       b.links.push(link);
     }
   }
-  const wireGeo = new BufferGeometry();
-  wireGeo.setAttribute('position', new Float32BufferAttribute(wires, 3));
-  world.add(new LineSegments(wireGeo, new LineBasicMaterial({ color: 0x3a3a3a })));
-
   function along(link, d, out) {
     d = clamp(d, 0, link.length);
-    for (let i = 0; i < link.legs.length; i++) {
-      if (d <= link.legs[i] || i === link.legs.length - 1) return out.lerpVectors(link.pts[i], link.pts[i + 1], Math.min(1, d / link.legs[i]));
+    for (let i = 0; i < 3; i++) {
+      if (link.legs[i] < 1e-6) continue;
+      if (d <= link.legs[i]) return out.lerpVectors(link.pts[i], link.pts[i + 1], d / link.legs[i]);
       d -= link.legs[i];
     }
+    return out.copy(link.pts[3]);
   }
+
+  // A different mesh on every visit: about four cells in five filled, a third of those clusters.
+  const order = cells.slice().sort(() => Math.random() - 0.5).slice(0, Math.round(cells.length * 0.82));
+  order.forEach((cell, i) => spawn(cell, i < order.length * 0.3, 1));
+  relink();
+  for (const link of links) link.reach = 1;
+
+  // The links are redrawn every frame, since their ends move and they grow and pull back.
+  const MAX_LEGS = 480;
+  const wirePos = new Float32Array(MAX_LEGS * 6), wireCol = new Float32Array(MAX_LEGS * 6);
+  const wireGeo = new BufferGeometry();
+  wireGeo.setAttribute('position', new BufferAttribute(wirePos, 3));
+  wireGeo.setAttribute('color', new BufferAttribute(wireCol, 3));
+  const wires = new LineSegments(wireGeo, new LineBasicMaterial({ vertexColors: true }));
+  wires.frustumCulled = false;
+  world.add(wires);
 
   // Packets: a head and a short tail that travel a link, then rest at the node while it works.
   const packetGeo = new BoxGeometry(1, 1, 1), packetMat = new MeshBasicMaterial({ color: AMBER, fog: false });
-  const packets = [];
-  for (let i = 0; i < (tall ? 7 : 10); i++) {
+  for (let i = 0; i < Math.round(nodes.length * 0.45); i++) {
     const parts = [0, 1, 2, 3].map(k => {
       const m = new Mesh(packetGeo, packetMat);
       m.scale.setScalar(0.22 - k * 0.045);
@@ -265,13 +332,66 @@ function buildMesh(w, h) {
       world.add(m);
       return m;
     });
-    const node = nodes[Math.floor(rand() * nodes.length)];
+    const node = pick(nodes);
     node.busy++;
-    packets.push({ parts, node, link: null, last: null, d: 0, speed: 5 + rand() * 3, wait: rand() * 2.5 });
+    packets.push({ parts, node, link: null, last: null, d: 0, speed: 5 + Math.random() * 3, wait: Math.random() * 2.5 });
   }
 
-  const VERBS = ['plan', 'search', 'read', 'tool_call', 'write', 'review', 'test', 'retrieve', 'summarize', 'merge', 'deploy', 'ok'];
-  const name = n => (n.cluster ? 'cluster-' : 'agent-') + pad(n.id);
+  // Every so often the mesh changes: a system plugs in or out, grows or shrinks, or moves.
+  let untilChange = 2;
+  function change() {
+    const settled = nodes.filter(n => !n.leaving && !n.move && n.shown === 1 && n.form === n.big);
+    const clusters = settled.filter(n => n.cluster), agents = settled.filter(n => !n.cluster);
+    const staying = nodes.filter(n => !n.leaving).length;
+    const clusterCount = nodes.filter(n => n.big === 1 && !n.leaving).length;
+    const free = cells.filter(cell => !cell.node);
+    const idle = settled.filter(n => n.busy === 0 && !packets.some(p => p.link && (p.link.a === n || p.link.b === n)));
+    const movable = settled.map(n => [n, free.filter(cell => Math.abs(cell.c - n.cell.c) + Math.abs(cell.r - n.cell.r) === 1)]).filter(([, to]) => to.length);
+    const options = [];
+    if (free.length && staying < most) options.push(() => {
+      const node = spawn(pick(free), clusterCount < mostClusters && Math.random() < 0.3, 0);
+      relink();
+      log(`${name(node)}  plug in`, true);
+    });
+    if (idle.length && staying > fewest) options.push(() => {
+      const node = pick(idle);
+      log(`${name(node)}  plug out`, true);
+      node.leaving = true;
+      relink();
+    });
+    if (agents.length && clusterCount < mostClusters) options.push(() => {
+      const node = pick(agents);
+      log(`${name(node)}  scale up`, true);
+      enlarge(node);
+    });
+    if (clusters.length && clusterCount > fewestClusters) options.push(() => {
+      const node = pick(clusters);
+      log(`${name(node)}  scale down`, true);
+      node.big = 0;
+    });
+    if (clusters.length) options.push(() => {
+      const node = pick(clusters), grow = Math.random() < 0.5;
+      let done = false;
+      for (let i = 0; i < 2 + Math.floor(Math.random() * 3); i++) done = (grow ? node.cluster.grow() : node.cluster.shrink()) || done;
+      if (done) log(`${name(node)}  ${grow ? 'grow' : 'shrink'}`, true);
+    });
+    if (movable.length) options.push(() => {
+      const [node, to] = pick(movable), cell = pick(to);
+      cell.node = node; // hold the cell it is heading for
+      node.move = { from: node.pos.clone(), to: spot(cell), cell, t: 0, time: 1.3 + Math.random() };
+      log(`${name(node)}  move`, true);
+    });
+    if (options.length) pick(options)();
+  }
+
+  function remove(node) {
+    world.remove(node.holder);
+    dispose(node.holder);
+    if (node.cell.node === node) node.cell.node = null;
+    nodes.splice(nodes.indexOf(node), 1);
+    node.gone = true;
+  }
+
   const labels = [], at = new Vector3();
   let width = w, height = h, turn = 0, tilt = 0;
 
@@ -281,8 +401,7 @@ function buildMesh(w, h) {
     resize(nw, nh) {
       width = nw; height = nh;
       camera.aspect = nw / nh;
-      // Stand far enough back that the mesh fits the screen.
-      const z = tall ? Math.max(30, 17.5 / camera.aspect) : 22 * Math.max(1, 1.5 / camera.aspect);
+      const z = meshView(camera.aspect).z;
       camera.position.z = z;
       scene.fog.near = z - 6;
       scene.fog.far = z + 16;
@@ -294,13 +413,101 @@ function buildMesh(w, h) {
       tilt += (0.05 + pointer.y * 0.07 - tilt) * k;
       world.rotation.set(tilt, turn, 0);
 
+      untilChange -= dt;
+      if (untilChange <= 0) { untilChange = 1.6 + Math.random() * 1.8; change(); }
+
+      for (let i = nodes.length - 1; i >= 0; i--) {
+        const n = nodes[i];
+        n.shown = clamp(n.shown + (n.leaving ? -dt : dt) / 0.8, 0, 1);
+        if (n.leaving && n.shown === 0 && !n.links.length) { remove(n); continue; }
+        n.form = n.form < n.big ? Math.min(n.big, n.form + dt / 0.9) : Math.max(n.big, n.form - dt / 0.9);
+        if (n.cluster && n.form === 0 && n.big === 0) {
+          // Shrunk all the way back to a single cube.
+          n.holder.remove(n.cluster.group);
+          dispose(n.cluster.group);
+          n.cluster = null;
+        }
+        if (n.move) {
+          const m = n.move;
+          m.t += dt / m.time;
+          n.pos.lerpVectors(m.from, m.to, ease(Math.min(1, m.t)));
+          if (m.t >= 1) {
+            n.cell.node = null;
+            n.cell = m.cell;
+            n.move = null;
+            relink();
+          }
+        }
+        const form = ease(n.form);
+        n.holder.position.copy(n.pos);
+        n.holder.scale.setScalar(Math.max(1e-4, ease(n.shown)));
+        n.cube.visible = form < 0.999;
+        n.cube.scale.setScalar(Math.max(1e-4, n.size * (1 - form)));
+        n.height = n.cluster ? mix(n.size, n.cluster.size.y, form) : n.size;
+        if (n.cluster) {
+          n.cluster.group.scale.setScalar(Math.max(1e-4, form));
+          n.cluster.busy = n.busy;
+          if (n.heat === 1) n.cluster.heat = 1;
+          n.cluster.update(dt);
+        }
+        if (n.busy > 0) n.heat = Math.min(1, n.heat + dt * 4);
+        else n.heat *= Math.exp(-1.5 * dt);
+        n.edge.color.copy(EDGE).lerp(AMBER, n.heat);
+        n.body.color.copy(BODY).lerp(HOT, n.heat * 0.8);
+      }
+
+      let legs = 0;
+      for (let i = links.length - 1; i >= 0; i--) {
+        const l = links[i];
+        l.pts[1].set(l.b.pos.x, l.a.pos.y, l.a.pos.z);
+        l.pts[2].set(l.b.pos.x, l.b.pos.y, l.a.pos.z);
+        l.length = 0;
+        for (let j = 0; j < 3; j++) l.length += l.legs[j] = l.pts[j].distanceTo(l.pts[j + 1]);
+        if (l.dying) {
+          // A packet still on its way is allowed to finish first.
+          if (!packets.some(p => p.link === l)) l.reach -= dt * 1.4;
+          if (l.reach <= 0) {
+            links.splice(i, 1);
+            l.a.links.splice(l.a.links.indexOf(l), 1);
+            l.b.links.splice(l.b.links.indexOf(l), 1);
+            continue;
+          }
+        } else if (l.reach < 1) {
+          l.reach = Math.min(1, l.reach + dt * 1.1);
+          // Plugged in: the link and both its ends flash.
+          if (l.reach === 1) { l.flash = 1; l.a.heat = l.b.heat = 1; }
+        }
+        l.flash *= Math.exp(-1.6 * dt);
+        // Draw as much of the link as has reached out, starting from the end it grows from.
+        const back = l.from === l.b;
+        let left = l.length * l.reach;
+        for (let j = 0; j < 3 && left > 0 && legs < MAX_LEGS; j++) {
+          const leg = back ? 2 - j : j;
+          if (l.legs[leg] < 1e-6) continue;
+          const p = l.pts[back ? leg + 1 : leg], q = l.pts[back ? leg : leg + 1];
+          const part = Math.min(1, left / l.legs[leg]);
+          left -= l.legs[leg];
+          const o = legs++ * 6;
+          wirePos[o] = p.x; wirePos[o + 1] = p.y; wirePos[o + 2] = p.z;
+          wirePos[o + 3] = mix(p.x, q.x, part); wirePos[o + 4] = mix(p.y, q.y, part); wirePos[o + 5] = mix(p.z, q.z, part);
+          for (let v = o; v < o + 6; v += 3) {
+            wireCol[v] = mix(WIRE.r, AMBER.r, l.flash); wireCol[v + 1] = mix(WIRE.g, AMBER.g, l.flash); wireCol[v + 2] = mix(WIRE.b, AMBER.b, l.flash);
+          }
+        }
+      }
+      wireGeo.setDrawRange(0, legs * 2);
+      wireGeo.attributes.position.needsUpdate = true;
+      wireGeo.attributes.color.needsUpdate = true;
+
       for (const p of packets) {
         if (!p.link) {
           p.wait -= dt;
           if (p.wait > 0) continue;
-          // Set off down a link, preferring not to go straight back.
-          const onward = p.node.links.filter(l => l !== p.last);
-          p.link = pick(onward.length ? onward : p.node.links);
+          // Set off down a link that is fully plugged in, preferring not to go straight back.
+          const open = p.node.links.filter(l => l.reach === 1 && !l.dying);
+          if (!open.length) { p.wait = 0.4; continue; }
+          const onward = open.filter(l => l !== p.last);
+          p.link = pick(onward.length ? onward : open);
           p.from = p.node;
           p.to = p.link.a === p.node ? p.link.b : p.link.a;
           p.d = 0;
@@ -334,24 +541,10 @@ function buildMesh(w, h) {
         }
       }
 
-      for (const n of nodes) {
-        if (n.cluster) {
-          n.cluster.busy = n.busy;
-          if (n.heat === 1) n.cluster.heat = 1;
-          n.heat = 0;
-          n.cluster.update(dt);
-        } else {
-          if (n.busy > 0) n.heat = Math.min(1, n.heat + dt * 4);
-          else n.heat *= Math.exp(-1.5 * dt);
-          n.edge.color.copy(EDGE).lerp(AMBER, n.heat);
-          n.body.color.copy(BODY).lerp(HOT, n.heat * 0.8);
-        }
-      }
-
       for (let i = labels.length - 1; i >= 0; i--) {
         const l = labels[i];
         l.life -= dt;
-        if (l.life <= 0) { l.el.remove(); labels.splice(i, 1); continue; }
+        if (l.life <= 0 || l.node.gone) { l.el.remove(); labels.splice(i, 1); continue; }
         at.copy(l.node.pos);
         at.y += l.node.height * 0.5 + 0.35;
         world.localToWorld(at).project(camera);
@@ -361,7 +554,8 @@ function buildMesh(w, h) {
     }
   };
 }
-buildMesh.layout = (w, h) => (w < h ? 'tall' : 'wide');
+// Rebuilt only when the screen's shape calls for a different number of cells.
+buildMesh.layout = (w, h) => { const view = meshView(w / h); return view.cols + 'x' + view.rows; };
 
 /* ---------- #field: stationary clusters over a floor, agents running between them ---------- */
 // Where clusters stand: [across the view, depth: 0 far, 1 near]. Narrow screens use fewer.
