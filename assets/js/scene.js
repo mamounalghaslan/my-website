@@ -8,7 +8,7 @@ import {
   MeshBasicMaterial, Object3D, PerspectiveCamera, Scene, Vector3, WebGLRenderer
 } from './three.module.min.js';
 
-const AMBER = new Color('#f59e0b');
+const ACCENT = new Color('#7aa2f7'); // the same blue as --accent in the stylesheet
 const BG = new Color('#121212');
 const SPEED = 1.5;
 // People who ask for less motion get one still frame instead of an animation.
@@ -57,7 +57,7 @@ function linkLines(max) {
       const o = count++ * 6;
       pos[o] = a.x; pos[o + 1] = a.y; pos[o + 2] = a.z;
       pos[o + 3] = b.x; pos[o + 4] = b.y; pos[o + 5] = b.z;
-      for (let k = o; k < o + 6; k += 3) { col[k] = AMBER.r * strength; col[k + 1] = AMBER.g * strength; col[k + 2] = AMBER.b * strength; }
+      for (let k = o; k < o + 6; k += 3) { col[k] = ACCENT.r * strength; col[k + 1] = ACCENT.g * strength; col[k + 2] = ACCENT.b * strength; }
     },
     end() {
       geometry.setDrawRange(0, count * 2);
@@ -173,10 +173,10 @@ function makeCluster([nx, ny, nz], step, cube) {
         }
         c.heat *= Math.exp(-1.3 * dt);
         const glow = Math.max(c.heat, heat * 0.28);
-        c.mat.color.copy(CUBE).lerp(AMBER, glow * 0.9);
-        c.edgeMat.color.copy(CUBE_EDGE).lerp(AMBER, Math.min(1, glow * 1.8));
+        c.mat.color.copy(CUBE).lerp(ACCENT, glow * 0.9);
+        c.edgeMat.color.copy(CUBE_EDGE).lerp(ACCENT, Math.min(1, glow * 1.8));
       }
-      frameMat.color.copy(FRAME).lerp(AMBER, heat * 0.85);
+      frameMat.color.copy(FRAME).lerp(ACCENT, heat * 0.85);
     }
   };
   return cluster;
@@ -224,7 +224,7 @@ function buildMesh(w, h) {
   const world = new Group();
   scene.add(world);
 
-  const BODY = new Color('#2a2a2a'), EDGE = new Color('#6e6e6e'), HOT = AMBER.clone().multiplyScalar(0.5);
+  const BODY = new Color('#2a2a2a'), EDGE = new Color('#6e6e6e'), HOT = ACCENT.clone().multiplyScalar(0.5);
   const WIRE = new Color('#3a3a3a');
   const SIZES = [[3, 3, 3], [3, 3, 3], [2, 2, 2], [3, 2, 3], [2, 3, 2]];
   const VERBS = ['plan', 'search', 'read', 'tool_call', 'write', 'review', 'test', 'retrieve', 'summarize', 'merge', 'deploy', 'ok'];
@@ -323,7 +323,7 @@ function buildMesh(w, h) {
   world.add(wires);
 
   // Packets: a head and a short tail that travel a link, then rest at the node while it works.
-  const packetGeo = new BoxGeometry(1, 1, 1), packetMat = new MeshBasicMaterial({ color: AMBER, fog: false });
+  const packetGeo = new BoxGeometry(1, 1, 1), packetMat = new MeshBasicMaterial({ color: ACCENT, fog: false });
   for (let i = 0; i < Math.round(nodes.length * 0.45); i++) {
     const parts = [0, 1, 2, 3].map(k => {
       const m = new Mesh(packetGeo, packetMat);
@@ -452,7 +452,7 @@ function buildMesh(w, h) {
         }
         if (n.busy > 0) n.heat = Math.min(1, n.heat + dt * 4);
         else n.heat *= Math.exp(-1.5 * dt);
-        n.edge.color.copy(EDGE).lerp(AMBER, n.heat);
+        n.edge.color.copy(EDGE).lerp(ACCENT, n.heat);
         n.body.color.copy(BODY).lerp(HOT, n.heat * 0.8);
       }
 
@@ -491,7 +491,7 @@ function buildMesh(w, h) {
           wirePos[o] = p.x; wirePos[o + 1] = p.y; wirePos[o + 2] = p.z;
           wirePos[o + 3] = mix(p.x, q.x, part); wirePos[o + 4] = mix(p.y, q.y, part); wirePos[o + 5] = mix(p.z, q.z, part);
           for (let v = o; v < o + 6; v += 3) {
-            wireCol[v] = mix(WIRE.r, AMBER.r, l.flash); wireCol[v + 1] = mix(WIRE.g, AMBER.g, l.flash); wireCol[v + 2] = mix(WIRE.b, AMBER.b, l.flash);
+            wireCol[v] = mix(WIRE.r, ACCENT.r, l.flash); wireCol[v + 1] = mix(WIRE.g, ACCENT.g, l.flash); wireCol[v + 2] = mix(WIRE.b, ACCENT.b, l.flash);
           }
         }
       }
@@ -632,7 +632,7 @@ function buildField(w, h) {
   // Agents always run with a purpose, in straight lines with at most one turn:
   // from one cluster to another, out of the field for good, or in from an edge to a cluster.
   const heat = new Float32Array(cells);
-  const agentGeo = new BoxGeometry(CELL * 0.6, CELL * 0.6, CELL * 0.6), agentMat = new MeshBasicMaterial({ color: AMBER });
+  const agentGeo = new BoxGeometry(CELL * 0.6, CELL * 0.6, CELL * 0.6), agentMat = new MeshBasicMaterial({ color: ACCENT });
   const other = c => pick(clusters.filter(k => k !== c));
   const onFloor = a => a.x >= 0 && a.x < cols && a.r >= 0 && a.r < rows;
   const spot = (a, out) => out.set(X(a.x), CELL * 0.4, Z(a.r));
@@ -749,7 +749,7 @@ function buildField(w, h) {
           for (const g of rings) lift = Math.max(lift, (1 - Math.abs(Math.hypot(x - g.x, z - g.z) - g.radius) / 1.2) * (1 - g.radius / 12) * 0.5);
           if (lift > 0) color.lerp(RING, lift);
         }
-        if (heat[c] > 0.01) color.lerp(AMBER, Math.pow(heat[c], 1.3));
+        if (heat[c] > 0.01) color.lerp(ACCENT, Math.pow(heat[c], 1.3));
         floor.setColorAt(c, color);
       }
       floor.instanceColor.needsUpdate = true;
