@@ -1,4 +1,4 @@
-/* Matte Black: near-black surfaces, amber accent, one monospaced family. */
+/* Matte Night: near-black surfaces, blue accent, one monospaced family. */
 :root {
   --bg: #121212;
   --veil: rgba(18, 18, 18, 0.8);
@@ -7,8 +7,8 @@
   --text: #e2e2e2;
   --text-soft: #c8c8c8;
   --text-muted: #b4b4b4;
-  --accent: #e68e0d;
-  --accent-bright: #f59e0b;
+  --accent: #7aa2f7;
+  --accent-bright: #7da6ff;
   --on-accent: #0d0d0d;
   --gutter: clamp(20px, 4vw, 48px);
   --logo-tone: grayscale(1);
@@ -397,7 +397,7 @@ h3 { text-wrap: balance; }
 }
 .js .map-links .to-skill { transition-delay: 0.6s, 0s; }
 .js .map.in .map-links path { stroke-dashoffset: 0; }
-/* ...and the amber span of a job's bar draws in from the left */
+/* ...and the coloured span of a job's bar draws in from the left */
 .js .bar::before {
   transform: scaleX(0);
   transform-origin: left;
