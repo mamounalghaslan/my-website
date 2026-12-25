@@ -51,7 +51,7 @@
                  hides this section. -->
             <div class="map">
                 <svg class="map-links" aria-hidden="true"></svg>
-                <div class="map-core"><img src="assets/images/logo.svg" alt="" width="1082" height="750"></div>
+                <div class="map-core"><img src="assets/images/logo.svg" alt="" width="2040" height="960"></div>
                 <div class="group">
                     <h3>Agentic AI</h3>
                     <ul><li>Python</li><li>LangGraph</li><li>LangChain</li><li>FastAPI</li><li>Milvus</li><li>Vertex AI</li><li>Dialogflow CX</li></ul>
@@ -65,8 +65,8 @@
                     <ul><li>Power BI</li><li>SAP BO</li><li>Google Looker</li><li>ETL</li><li>Data Modeling</li><li>Data Governance</li></ul>
                 </div>
                 <div class="group">
-                    <h3>Backend &amp; Web</h3>
-                    <ul><li>Java</li><li>Angular</li><li>RESTful APIs</li><li>PL/SQL</li><li>Oracle</li><li>PostgreSQL</li><li>Redis</li></ul>
+                    <h3>Software</h3>
+                    <ul><li>Java</li><li>Angular</li><li>RESTful APIs</li><li>PL/SQL</li><li>Oracle</li><li>PostgreSQL</li><li>Redis</li><li>QML</li></ul>
                 </div>
                 <div class="group">
                     <h3>DevOps</h3>
@@ -222,6 +222,40 @@
                 </li>
             </ul>
         </section>
+
+        <section class="open-source" id="open-source">
+            <h2>Open source</h2>
+            <ul class="projects">
+                <li>
+                    <div class="project-head">
+                        <h4><img class="project-logo" src="assets/images/logos/tegu.svg" alt="" width="64" height="64"><a href="https://github.com/mamounalghaslan/tegu">/tegu</a> <span>[Docker Fleet Monitor]</span></h4>
+                        <span>Dec 2026 to now</span>
+                    </div>
+                    <p>One page for looking after many shared GPU servers: how busy they are, which disks are filling up, and which unused Docker data can be deleted. A fork of <a href="https://github.com/moghtech/komodo">Komodo</a>, cut down to monitoring and cleanup.</p>
+                </li>
+                <li>
+                    <div class="project-head">
+                        <h4><a href="https://github.com/mamounalghaslan/plasma-mwb">/plasma-mwb</a> <span>[Mouse Without Borders for KDE Plasma]</span></h4>
+                        <span>Aug 2026 to now</span>
+                    </div>
+                    <p>Shares a Windows keyboard and mouse with a Linux machine, with nothing extra to install on Windows beyond PowerToys. Adds a system tray applet, secure key storage and a background service.</p>
+                </li>
+                <li>
+                    <div class="project-head">
+                        <h4><a href="https://github.com/mg-omarchy-plugins">/omarchy-plugins</a> <span>[Desktop Plugins for Omarchy]</span></h4>
+                        <span>Dec 2026 to now</span>
+                    </div>
+                    <p>Five plugins for the Omarchy Linux desktop: <a href="https://github.com/mg-omarchy-plugins/named-workspaces">named workspaces</a>, <a href="https://github.com/mg-omarchy-plugins/system-gauges">system gauges</a>, <a href="https://github.com/mg-omarchy-plugins/window-grid">window grid</a>, <a href="https://github.com/mg-omarchy-plugins/status-drawer">status drawer</a> and <a href="https://github.com/mg-omarchy-plugins/update-center">update center</a>.</p>
+                </li>
+                <li>
+                    <div class="project-head">
+                        <h4>/plasma-widgets <span>[Desktop Add-ons for KDE Plasma]</span></h4>
+                        <span>Aug 2026 to now</span>
+                    </div>
+                    <p>A <a href="https://github.com/mamounalghaslan/qml-virtual-desktop-bar">virtual desktop bar</a> that shows full names, <a href="https://github.com/mamounalghaslan/qml-claude-usage-bars">Claude usage bars</a> for the panel, a <a href="https://github.com/mamounalghaslan/kwin-window-grid">window grid</a> for tiling, and a <a href="https://github.com/mamounalghaslan/gauge-screen">gauge screen</a> for a small second monitor.</p>
+                </li>
+            </ul>
+        </section>
     </main>
     </div>
 
@@ -243,7 +277,7 @@
         const seen = new IntersectionObserver(entries => {
             for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add('in'); seen.unobserve(entry.target); }
         }, { threshold: 0.15 });
-        document.querySelectorAll('.map, .jobs > li, .publications li').forEach(el => seen.observe(el));
+        document.querySelectorAll('.map, .jobs > li, .open-source .projects, .publications li').forEach(el => seen.observe(el));
     </script>
     <script type="module" src="assets/js/scene.js"></script>
     <script type="module" src="assets/js/skills.js"></script>

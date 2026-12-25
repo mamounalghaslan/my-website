@@ -217,7 +217,7 @@ h3 { text-wrap: balance; }
   border: 1px solid var(--accent);
   background: var(--bg);
 }
-.map-core img { width: 54%; height: auto; }
+.map-core img { width: 62%; height: auto; }
 .group { position: relative; display: flex; }
 .group h3 {
   padding: 5px 12px;
@@ -320,7 +320,7 @@ h3 { text-wrap: balance; }
 .publications .date span { display: block; color: var(--text-muted); font-size: 14px; }
 .job-text > p { color: var(--text-soft); }
 
-/* Projects within a job, drawn as a directory tree */
+/* Projects, within a job or on their own, drawn as a directory tree */
 .projects { margin-top: 24px; }
 .projects::before {
   content: "projects/";
@@ -350,6 +350,18 @@ h3 { text-wrap: balance; }
 .projects h4 span { color: var(--text); font-weight: 400; }
 .project-head > span { color: var(--text-muted); font-size: 14px; line-height: 27px; }
 .projects p { margin-top: 6px; color: var(--text-muted); font-size: 15px; }
+.projects a { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+/* A project's own logo, before its name; the negative margin keeps the line its usual height */
+.project-logo {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  margin: -4px 8px -4px 0;
+  vertical-align: middle;
+  filter: var(--logo-tone);
+}
+.projects h4 a { color: inherit; }
+.projects h4 a:hover { color: #fff; }
 
 /* Publications */
 .publications > p { margin: 16px 0 28px; color: var(--text-muted); }
@@ -378,12 +390,12 @@ h3 { text-wrap: balance; }
 
 /* Entries rise in as they are reached. Only once the script has started, so the
    page still shows everything if it does not. */
-.js .jobs > li, .js .publications li {
+.js .jobs > li, .js .open-source .projects, .js .publications li {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.6s, transform 0.6s;
 }
-.js .jobs > li.in, .js .publications li.in { opacity: 1; transform: none; }
+.js .jobs > li.in, .js .open-source .projects.in, .js .publications li.in { opacity: 1; transform: none; }
 /* The skills map appears from the middle out: logo, links, groups, then skills */
 .js .map-core, .js .group h3, .js .group li { opacity: 0; }
 .js .map-core { transition: opacity 0.5s; }
@@ -430,7 +442,7 @@ footer { background: var(--bg); }
 
 @media (prefers-reduced-motion: reduce) {
   h2::after, .bar::after { animation: none; }
-  .js .jobs > li, .js .publications li, .js .bar::before { opacity: 1; transform: none; transition: none; }
+  .js .jobs > li, .js .open-source .projects, .js .publications li, .js .bar::before { opacity: 1; transform: none; transition: none; }
   .js .map-core, .js .group h3, .js .group li { opacity: 1; transition: none; }
   .js .map-links path { stroke-dashoffset: 0; transition: none; }
 }
